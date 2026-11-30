@@ -187,6 +187,7 @@
     else if (/^#\/emulator/.test(h)) name = "emulator";
 
     Object.keys(views).forEach(function (k) { views[k].hidden = k !== name; });
+    document.body.setAttribute("data-view", name);
     document.querySelectorAll("[data-nav]").forEach(function (a) {
       var on = a.getAttribute("data-nav") === (name === "home" ? "home" : name === "mod" ? "mods" : name);
       if (on) a.setAttribute("aria-current", "page"); else a.removeAttribute("aria-current");
@@ -213,7 +214,18 @@
     else { var ta = document.createElement("textarea"); ta.value = c.dataset.copy; document.body.appendChild(ta); ta.select(); try { document.execCommand("copy"); } catch (x) {} document.body.removeChild(ta); done(); }
   });
 
+  function bubbles() {
+    var box = $("#bubbles"); if (!box) return;
+    for (var i = 0; i < 26; i++) {
+      var b = document.createElement("span");
+      var s = 6 + Math.random() * 22;
+      b.style.cssText = "--x:" + (Math.random() * 100).toFixed(1) + "%;--s:" + s.toFixed(0) + "px;--t:" + (11 + Math.random() * 14).toFixed(1) + "s;--d:-" + (Math.random() * 20).toFixed(1) + "s;--w:" + ((Math.random() - 0.5) * 90).toFixed(0) + "px";
+      box.appendChild(b);
+    }
+  }
+
   window.addEventListener("hashchange", route);
+  bubbles();
   renderTiles();
   renderPacks();
   route();
