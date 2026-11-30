@@ -1,6 +1,7 @@
 /* Dizcat's SDSW PC Mods. Colours, plates and portraits come from Steel Diver's own files. */
 
-@font-face { font-family: "Big Shoulders Display"; src: url("../fonts/BigShouldersDisplay-VF.ttf") format("truetype"); font-weight: 100 900; font-display: swap; }
+@font-face { font-family: "Steel W7"; src: url("../fonts/SteelW7.ttf?v=2") format("truetype"); font-display: swap; }
+@font-face { font-family: "Steel W5"; src: url("../fonts/SteelW5.ttf?v=2") format("truetype"); font-display: swap; }
 
 :root {
   color-scheme: dark;
@@ -17,13 +18,14 @@
   --ink: oklch(0.23 0.03 235);
   --text: oklch(0.94 0.012 160);
   --text-dim: oklch(0.8 0.02 170);
-  --font-display: "Big Shoulders Display", "Bahnschrift", "DIN Condensed", "Arial Narrow", sans-serif;
-  --font-body: system-ui, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+  --font-display: "Steel W7", "Bahnschrift", "Arial Narrow", sans-serif;
+  --font-body: "Steel W5", system-ui, "Segoe UI", Roboto, Arial, sans-serif;
   --bar: 4rem;
   --gut: clamp(1rem, 3.2vw, 2.5rem);
 }
 
 *, *::before, *::after { box-sizing: border-box; }
+html { font-synthesis: none; }
 html { scroll-padding-top: calc(var(--bar) + 0.75rem); }
 body { margin: 0; min-height: 100dvh; display: flex; flex-direction: column; color: var(--text); font: 400 1.0625rem/1.55 var(--font-body); background: linear-gradient(180deg, var(--shallow), var(--abyss-800) 60rem, var(--abyss-950) 140rem) var(--abyss-950); }
 main { flex: 1; }
@@ -56,15 +58,13 @@ a { color: var(--brass-400); }
 .btn:hover { filter: brightness(1.08); }
 .btn:active { transform: translateY(3px); }
 .btn--small { min-height: 2.4rem; padding: 0.4rem 0.9rem; font-size: 1.05rem; }
-.btn__sub { font: 600 0.85rem/1 var(--font-body); letter-spacing: 0; text-transform: none; opacity: 0.8; }
+.btn__sub { white-space: nowrap; font: 600 0.85rem/1 var(--font-body); letter-spacing: 0; text-transform: none; opacity: 0.8; }
 
 /* header */
 .bar { position: sticky; top: 0; z-index: 40; height: var(--bar); background: var(--abyss-950); border-bottom: 3px solid oklch(0.36 0.02 150); box-shadow: 0 6px 0 oklch(0.1 0.02 230 / 0.5); }
 .bar__in { width: min(1320px, 100% - 2 * var(--gut)); height: 100%; margin-inline: auto; display: flex; align-items: center; justify-content: space-between; gap: 1rem; }
 .brand { display: flex; align-items: center; gap: 0.7rem; text-decoration: none; color: var(--text); min-width: 0; }
-.brand__ring { position: relative; flex: none; display: grid; place-items: center; width: 40px; height: 40px; }
-.brand__ring img { position: absolute; inset: 0; width: 40px; height: 40px; }
-.brand__ring b { position: relative; font: 900 0.95rem/1 var(--font-display); color: var(--brass-400); }
+.brand__logo { flex: none; height: 2.3rem; width: auto; }
 .brand__name { font: 800 1.6rem/1 var(--font-display); letter-spacing: 0.04em; text-transform: uppercase; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
 .nav { display: flex; gap: clamp(1rem, 3vw, 2rem); flex: none; }
 .nav a { position: relative; padding: 0.4rem 0; color: var(--text); text-decoration: none; font: 700 1.25rem/1 var(--font-display); letter-spacing: 0.06em; text-transform: uppercase; }
@@ -77,11 +77,9 @@ a { color: var(--brass-400); }
 .hero__art img { width: 100%; height: 100%; object-fit: cover; object-position: 62% 40%; }
 .hero::after { content: ""; position: absolute; inset: 0; z-index: -1; background: linear-gradient(90deg, oklch(0.17 0.035 235 / 0.75), transparent 62%), linear-gradient(180deg, transparent 60%, oklch(0.34 0.07 218 / 0.92)); }
 .hero__in { width: min(1320px, 100% - 2 * var(--gut)); margin-inline: auto; padding-block: clamp(1.5rem, 4vw, 3.5rem); display: grid; gap: 1.2rem; justify-items: start; }
-.nameplate { position: relative; width: min(100%, 21rem); padding: 0.9rem 1.2rem 0.7rem; background: linear-gradient(180deg, oklch(0.98 0.008 215), oklch(0.9 0.015 215)); border: 2px solid oklch(0.45 0.03 215); border-radius: 8px; box-shadow: inset 0 0 0 3px oklch(1 0 0 / 0.85), 0 6px 0 oklch(0.12 0.02 230 / 0.7), 0 16px 26px oklch(0.05 0.03 235 / 0.45); transform: rotate(-1.4deg); }
-.nameplate img { display: block; width: 100%; }
-.hero__plate { padding: clamp(1.4rem, 3vw, 2.2rem); max-width: 38rem; }
-.hero__plate h1 { font-size: clamp(2.6rem, 6vw, 4.6rem); text-transform: uppercase; margin-bottom: 0.9rem; }
-.hero__plate p { font-size: 1.15rem; margin-bottom: 1.4rem; }
+.hero__logo { display: block; width: min(100%, 38rem); height: auto; filter: drop-shadow(0 0 1px #fff) drop-shadow(0 0 1px #fff) drop-shadow(0 0 3px #fff) drop-shadow(0 12px 18px oklch(0.05 0.03 235 / 0.6)); }
+.hero__plate { padding: clamp(1.4rem, 3vw, 2.2rem); max-width: 38rem; display: grid; gap: 1.2rem; justify-items: start; }
+.hero__plate h1 { font-size: clamp(2.6rem, 6vw, 4.6rem); text-transform: uppercase; }
 
 /* mods page */
 .page { padding-block: clamp(2.5rem, 6vw, 5rem); }
@@ -168,5 +166,5 @@ a { color: var(--brass-400); }
   .check, .sha { grid-template-columns: minmax(0, 1fr); }
   .btn { white-space: normal; }
 }
-@media (max-width: 400px) { .brand__ring { display: none; } }
+@media (max-width: 400px) { .brand__name { display: none; } .brand__logo { height: 2.6rem; } }
 @media (prefers-reduced-motion: reduce) { * { transition-duration: 0.01ms !important; } }

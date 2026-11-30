@@ -43,7 +43,7 @@ assets/js/app.js      tiles, mod page, hash routing (#/, #/mods, #/mod/<id>)
 data/mods.js          the mod list
 downloads/            mod zips
 assets/img/           art, portrait and UI pieces taken from the game
-assets/fonts/         Big Shoulders (self-hosted)
+assets/fonts/         the game's font, traced from its bitmaps (SteelW7, SteelW5)
 ```
 
 ## Legal bits
@@ -51,4 +51,4 @@ assets/fonts/         Big Shoulders (self-hosted)
 - Fan project, not affiliated with Nintendo or Vitei. Steel Diver: Sub Wars and its artwork belong to Nintendo and Vitei.
   The pictures on this site come from the game and are shown as a tribute. If you are a rights holder and want something removed, open an issue.
 - The mods contain no game files. You need your own copy of the game.
-- Font: Big Shoulders Display by Patric King, SIL Open Font License 1.1 (see `assets/fonts/`).
+- Font: the game's own Heisei Kaku Gothic faces (W7, W5), traced from the 3DS bitmaps for the web. Same status as the art: from the game, shown as a tribute.
