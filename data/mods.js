@@ -57,10 +57,10 @@ window.SD_MODS = [
 
 /* Emulator packs on the Emulator page. file = path in the repo (or a full URL, e.g. a GitHub Release asset). */
 window.SD_PACKS = [
-  { id: "windows", name: "Windows", file: "downloads/emulator/SteelDiver_Pack.zip", name_file: "SteelDiver_Pack.zip",
-    note: "Portable Azahar, ready to go. Unzip it anywhere, then run LANCER.bat." },
-  { id: "macos", name: "macOS", file: "downloads/emulator/SteelDiver_Pack_Mac.zip", name_file: "SteelDiver_Pack_Mac.zip",
+  { id: "windows", name: "Windows", file: "https://github.com/dizcat-O/Steel-Diver-Sub-Wars-Emulator-Mod-Manager-Website/releases/download/packs-v1/SteelDiverPC_Pack_Release.rar", name_file: "SteelDiverPC_Pack_Release.rar", size: "273 MB",
+    note: "Portable Azahar, ready to go. Extract it anywhere (it is a .rar, use 7-Zip or WinRAR), then run LANCER.bat." },
+  { id: "macos", name: "macOS", file: "https://github.com/dizcat-O/Steel-Diver-Sub-Wars-Emulator-Mod-Manager-Website/releases/download/packs-v1/SteelDiver_Pack_Mac.zip", name_file: "SteelDiver_Pack_Mac.zip", size: "393 MB",
     note: "Unzip it, then run LANCER.command. If macOS refuses, right-click it and pick Open." },
-  { id: "android", name: "Android", file: "downloads/emulator/SteelDiver_Pack_Android.zip", name_file: "SteelDiver_Pack_Android.zip",
+  { id: "android", name: "Android", file: "https://github.com/dizcat-O/Steel-Diver-Sub-Wars-Emulator-Mod-Manager-Website/releases/download/packs-v1/SteelDiver_Pack_Android.zip", name_file: "SteelDiver_Pack_Android.zip", size: "446 MB",
     note: "Azahar APK plus the data folder. Install the APK, then pick the folder in the app. Not tested on a phone yet." }
 ];

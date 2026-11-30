@@ -50,11 +50,12 @@
       var li = el("li", "pack plate rivets");
       li.appendChild(el("h3", null, p.name));
       li.appendChild(el("p", null, p.note));
-      var a = el("a", "btn btn--brass", "Download zip");
+      var a = el("a", "btn btn--brass", "Download");
       a.href = p.file; a.setAttribute("download", p.name_file || "");
+      if (p.size) a.appendChild(el("span", "btn__sub", p.size));
       li.appendChild(a);
       ul.appendChild(li);
-      if (location.protocol === "file:" || !window.fetch) return;
+      if (/^https?:/.test(p.file) || location.protocol === "file:" || !window.fetch) return;
       fetch(p.file, { method: "HEAD" }).then(function (r) {
         if (r.ok) {
           var n = Number(r.headers.get("content-length"));

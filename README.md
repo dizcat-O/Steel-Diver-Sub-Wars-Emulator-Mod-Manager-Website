@@ -7,7 +7,7 @@ Four views, one page:
 
 - **Home**: one button, "Explore mods".
 - **Mods**: a tile for each mod (just the 60 FPS render for now).
-- **Emulator**: download the emulator pack zip for Windows, macOS or Android (files go in `downloads/emulator/`, see the README there).
+- **Emulator**: download the emulator pack zip for Windows, macOS or Android (hosted as assets of the `packs-v1` GitHub Release, linked from `SD_PACKS` in `data/mods.js`).
 - **A mod** (click its tile): download, short description, the install steps, and the details tucked in drawers (heads up, tested on, hash check, FAQ).
 
 For the 3DS console version, see [Dizcat's Steel Diver Mod Manager](https://github.com/dizcat-O/Dizcat-s-Steel-Diver-Sub-Wars-Mod-Manager).
