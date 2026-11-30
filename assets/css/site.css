@@ -1,8 +1,5 @@
 /* Dizcat's SDSW PC Mods. Colours, plates and portraits come from Steel Diver's own files. */
 
-@font-face { font-family: "Steel W7"; src: url("../fonts/SteelW7.ttf?v=4") format("truetype"); font-display: swap; }
-@font-face { font-family: "Steel W5"; src: url("../fonts/SteelW5.ttf?v=4") format("truetype"); font-display: swap; }
-
 :root {
   color-scheme: dark;
   --abyss-950: oklch(0.17 0.035 235);
@@ -18,20 +15,19 @@
   --ink: oklch(0.23 0.03 235);
   --text: oklch(0.94 0.012 160);
   --text-dim: oklch(0.8 0.02 170);
-  --font-display: "Steel W7", "Bahnschrift", "Arial Narrow", sans-serif;
-  --font-body: "Steel W5", system-ui, "Segoe UI", Roboto, Arial, sans-serif;
+  --font-display: Arial, "Helvetica Neue", Helvetica, "Liberation Sans", Arimo, sans-serif;
+  --font-body: Arial, "Helvetica Neue", Helvetica, "Liberation Sans", Arimo, sans-serif;
   --bar: 4rem;
   --gut: clamp(1rem, 3.2vw, 2.5rem);
 }
 
 *, *::before, *::after { box-sizing: border-box; }
-html { font-synthesis: none; }
 html { scroll-padding-top: calc(var(--bar) + 0.75rem); }
 body { margin: 0; min-height: 100dvh; display: flex; flex-direction: column; color: var(--text); font: 400 1.0625rem/1.55 var(--font-body); background: linear-gradient(180deg, var(--shallow), var(--abyss-800) 60rem, var(--abyss-950) 140rem) var(--abyss-950); }
 main { flex: 1; }
 main:focus { outline: none; }
 img { max-width: 100%; height: auto; }
-h1, h2, h3, h4 { margin: 0; font-family: var(--font-display); font-weight: 800; line-height: 1.02; text-wrap: balance; }
+h1, h2, h3, h4 { margin: 0; font-family: var(--font-display); font-weight: 700; line-height: 1.08; text-wrap: balance; }
 h1:focus, h2:focus { outline: none; }
 p { margin: 0 0 1em; text-wrap: pretty; max-width: 68ch; }
 a { color: var(--brass-400); }
@@ -52,7 +48,7 @@ a { color: var(--brass-400); }
 .rivets::before { content: ""; position: absolute; inset: 6px; pointer-events: none; --rv: radial-gradient(circle at 50% 38%, oklch(0.86 0.02 110) 0 24%, oklch(0.42 0.02 120) 64%, transparent 68%); background-image: var(--rv), var(--rv), var(--rv), var(--rv); background-size: 11px 11px; background-repeat: no-repeat; background-position: left top, right top, left bottom, right bottom; }
 
 /* buttons */
-.btn { display: inline-flex; align-items: center; justify-content: center; gap: 0.6rem; min-height: 3rem; padding: 0.7rem 1.5rem; font: 800 1.35rem/1 var(--font-display); letter-spacing: 0.04em; text-transform: uppercase; text-decoration: none; border: 2px solid; border-radius: 6px; cursor: pointer; transition: transform 0.12s cubic-bezier(0.16, 1, 0.3, 1), filter 0.12s; }
+.btn { display: inline-flex; align-items: center; justify-content: center; gap: 0.6rem; min-height: 3rem; padding: 0.7rem 1.5rem; font: 700 1.35rem/1 var(--font-display); letter-spacing: 0.04em; text-transform: uppercase; text-decoration: none; border: 2px solid; border-radius: 6px; cursor: pointer; transition: transform 0.12s cubic-bezier(0.16, 1, 0.3, 1), filter 0.12s; }
 .btn--brass { color: var(--ink); background: linear-gradient(180deg, oklch(0.92 0.15 92), oklch(0.8 0.17 82) 55%, oklch(0.7 0.16 72)); border-color: oklch(0.42 0.09 65); box-shadow: inset 0 1px 0 oklch(0.97 0.08 95), inset 0 -3px 0 oklch(0.58 0.13 68 / 0.55), 0 4px 0 oklch(0.3 0.06 60), 0 10px 18px oklch(0.05 0.03 235 / 0.45); }
 .btn--steel { color: var(--text); background: linear-gradient(180deg, oklch(0.42 0.025 150), oklch(0.3 0.022 150)); border-color: oklch(0.14 0.02 150); box-shadow: inset 0 1px 0 oklch(0.62 0.03 140 / 0.6), 0 4px 0 oklch(0.12 0.02 150); }
 .btn:hover { filter: brightness(1.08); }
@@ -65,7 +61,7 @@ a { color: var(--brass-400); }
 .bar__in { width: min(1320px, 100% - 2 * var(--gut)); height: 100%; margin-inline: auto; display: flex; align-items: center; justify-content: space-between; gap: 1rem; }
 .brand { display: flex; align-items: center; gap: 0.7rem; text-decoration: none; color: var(--text); min-width: 0; }
 .brand__logo { flex: none; height: 2.3rem; width: auto; }
-.brand__name { font: 800 1.6rem/1 var(--font-display); letter-spacing: 0.04em; text-transform: uppercase; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.brand__name { font: 700 1.6rem/1 var(--font-display); letter-spacing: 0.04em; text-transform: uppercase; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
 .nav { display: flex; gap: clamp(1rem, 3vw, 2rem); flex: none; }
 .nav a { position: relative; padding: 0.4rem 0; color: var(--text); text-decoration: none; font: 700 1.25rem/1 var(--font-display); letter-spacing: 0.06em; text-transform: uppercase; }
 .nav a::after { content: ""; position: absolute; inset: auto 0 -2px; height: 3px; background: var(--brass-500); transform: scaleX(0); transform-origin: left; transition: transform 0.2s cubic-bezier(0.16, 1, 0.3, 1); }
@@ -112,7 +108,7 @@ a { color: var(--brass-400); }
 .speech { display: flex; align-items: center; min-width: 0; }
 .speech__face { flex: none; width: 4.5rem; height: 4.5rem; border: 3px solid #fff; border-radius: 8px; box-shadow: 0 0 0 2px oklch(0.15 0.02 150); position: relative; z-index: 1; margin-right: -0.6rem; }
 .speech__box { flex: 1; min-width: 0; padding: 0.8rem 1rem 0.9rem 1.3rem; color: var(--ink); background: var(--paper); border-radius: 4px 12px 12px 4px; box-shadow: 0 5px 0 oklch(0.1 0.02 230 / 0.55); }
-.speech__who { display: block; margin-bottom: 0.15rem; font: 800 1.05rem/1 var(--font-display); letter-spacing: 0.04em; text-transform: uppercase; color: oklch(0.38 0.07 215); }
+.speech__who { display: block; margin-bottom: 0.15rem; font: 700 1.05rem/1 var(--font-display); letter-spacing: 0.04em; text-transform: uppercase; color: oklch(0.38 0.07 215); }
 .speech__box p { margin: 0; font-weight: 500; line-height: 1.4; }
 
 .inst { margin-top: clamp(2.5rem, 5vw, 4rem); }
@@ -133,7 +129,7 @@ a { color: var(--brass-400); }
 .check:nth-child(odd) { background: oklch(1 0 0 / 0.05); }
 .check dt { font: 700 1.1rem/1.2 var(--font-display); letter-spacing: 0.05em; text-transform: uppercase; color: var(--text-dim); }
 .check dd { margin: 0; display: flex; flex-wrap: wrap; gap: 0.25rem 0.6rem; align-items: baseline; }
-.check__state { font: 800 0.9rem/1 var(--font-display); letter-spacing: 0.06em; text-transform: uppercase; padding: 0.18rem 0.5rem; border: 1.5px solid currentColor; border-radius: 3px; }
+.check__state { font: 700 0.9rem/1 var(--font-display); letter-spacing: 0.06em; text-transform: uppercase; padding: 0.18rem 0.5rem; border: 1.5px solid currentColor; border-radius: 3px; }
 .check--ok .check__state { color: var(--sonar-400); }
 .check--required .check__state { color: var(--brass-400); }
 .check--partial .check__state { color: var(--alarm); }
