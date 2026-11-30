@@ -9,7 +9,7 @@
 window.SD_MODS = [
   {
     id: "60fps",
-    version: "1.0.1",
+    version: "1.0.2",
     date: "2026-11-30",
     cover: "assets/img/art/cover-60fps.webp",
     cover600: "assets/img/art/cover-60fps-600.webp",
@@ -27,8 +27,9 @@ window.SD_MODS = [
     limits: [
       "Radar, levers and the top HUD stay at 30 fps, so the interface doesn't run fast.",
       "Something that suddenly changes direction can overshoot by half a step for one frame.",
-      "Your PC needs to hold full speed already: the mod doubles the drawing work.",
-      "Online matches: 1.0.1 stops the mod from clashing with the network thread, but it was only tested solo. Tell me if it still looks off."
+      "Your PC needs to hold full speed already: the mod draws twice as many frames. If it drops below 100%, lower the internal resolution in Azahar.",
+      "Keep Azahar's 3D on Off (it is in the pack). 1.0.2 skips the game's right-eye picture, which only 3D mode uses, to save a good chunk of the drawing work.",
+      "Online play: one multiplayer match tested at a steady 60 fps. Tell me if it looks off on your setup."
     ],
     checks: [
       { key: "Emulator", value: "Azahar 2127.0.1", state: "ok" },
@@ -37,14 +38,14 @@ window.SD_MODS = [
       { key: "macOS", value: "Files checked, emulator never run on a real Mac", state: "partial" },
       { key: "Renderer", value: "Vulkan", state: "ok" },
       { key: "Renderer", value: "OpenGL", state: "no-test" },
-      { key: "Online", value: "Online play (network code untouched)", state: "no-test" },
-      { key: "3D", value: "3D slider mode: boots, not checked by eye", state: "partial" }
+      { key: "Online", value: "Online match: one tested at 60 fps", state: "ok" },
+      { key: "3D", value: "3D mode: not supported, keep Azahar 3D Off", state: "no" }
     ],
     files: {
       file: "downloads/SteelDiver_60FPS_A_GLISSER.zip",
       name: "SteelDiver_60FPS_A_GLISSER.zip",
-      bytes: 11927,
-      sha256: "940121861efe1faeb0cbc8f169366b6feb7dbac85d69c5517eec9ba2a5942d6b"
+      bytes: 12644,
+      sha256: "834fc603597d2c8a9bad70161c651e95434ee9fcbfd357c8ffd4d7ba2e1cb1f7"
     },
     faq: [
       { q: "Got Azahar installed instead of the portable pack?", a: "Copy the zip's emulator/user/load folder into Azahar's data folder, so you end up with load/mods/00040000000D7E00/exefs/code.ips in there. On Windows that's %APPDATA%\\Azahar. On a Mac it's ~/Library/Application Support/Azahar." },
