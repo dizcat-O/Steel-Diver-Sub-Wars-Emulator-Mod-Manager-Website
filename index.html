@@ -1,0 +1,228 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Mod Dock | Steel Diver: Sub Wars mods for emulator</title>
+  <meta name="description" content="Mods for Steel Diver: Sub Wars on 3DS emulators. First up: a 60 fps mod that keeps the game at normal speed.">
+  <meta name="theme-color" content="#0b2230">
+  <meta name="color-scheme" content="dark">
+  <meta property="og:title" content="Mod Dock | Steel Diver: Sub Wars mods for emulator">
+  <meta property="og:description" content="Mods for Steel Diver: Sub Wars on 3DS emulators. First up: a 60 fps mod that keeps the game at normal speed.">
+  <meta property="og:type" content="website">
+  <meta property="og:image" content="https://dizcat-o.github.io/Steel-Diver-Sub-Wars-Emulator-Mod-Manager-Website/assets/img/art/hero-battleship-800.webp">
+  <link rel="icon" type="image/png" href="assets/img/emblems/e01.png">
+  <link rel="preload" href="assets/fonts/BigShouldersDisplay-VF.ttf" as="font" type="font/ttf" crossorigin>
+  <link rel="preload" href="assets/img/art/hero-battleship.webp" as="image" type="image/webp" media="(min-width: 800px)">
+  <link rel="stylesheet" href="assets/css/site.css">
+</head>
+<body>
+  <a class="skip" href="#catalogue" data-i18n="skip">Skip to the mods</a>
+
+  <header class="bar">
+    <div class="bar__in">
+      <a class="brand" href="#top" aria-label="Mod Dock">
+        <span class="brand__ring" aria-hidden="true"><img src="assets/img/ui/sonar-ring.png" alt="" width="40" height="40"><b>SD</b></span>
+        <span class="brand__name">Mod Dock</span>
+      </a>
+      <nav class="nav" data-i18n-attr="aria-label:nav.label" aria-label="Main">
+        <a href="#catalogue" data-i18n="nav.catalogue">Mods</a>
+        <a href="#lab" data-i18n="nav.lab">Frame lab</a>
+        <a href="#install" data-i18n="nav.install">Install</a>
+        <a href="#about" data-i18n="nav.about">About</a>
+      </nav>
+      <div class="bar__end">
+        <a class="gh" href="https://github.com/dizcat-O/Steel-Diver-Sub-Wars-Emulator-Mod-Manager-Website" rel="noopener">GitHub</a>
+      </div>
+    </div>
+  </header>
+
+  <div class="gauge" aria-hidden="true">
+    <div class="gauge__lcd"><span class="gauge__k">DEPTH</span><span class="gauge__num"></span><span class="gauge__u">m</span></div>
+    <div class="gauge__track"><i class="gauge__needle"></i></div>
+  </div>
+
+  <main id="top">
+    <!-- SURFACE -->
+    <section class="hero" aria-labelledby="h1">
+      <div class="hero__art">
+        <picture>
+          <source media="(min-width: 800px)" srcset="assets/img/art/hero-battleship.webp">
+          <img src="assets/img/art/hero-battleship-800.webp" alt="" data-i18n-attr="alt:hero.art" width="1600" height="960" fetchpriority="high">
+        </picture>
+      </div>
+      <div class="hero__in">
+        <div class="hero__copy rise">
+          <div class="nameplate rivets"><img src="assets/img/ui/logo.png" alt="Steel Diver: Sub Wars" width="420" height="240"></div>
+          <div class="hero__plate plate rivets">
+            <h1 id="h1" data-i18n="hero.h1">Your mod dock for Steel Diver: Sub Wars.</h1>
+            <p data-i18n="hero.sub">Little patches for the 3DS game on emulator. Drop one in your pack, launch like always, dive.</p>
+            <div class="hero__cta">
+              <a class="btn btn--brass" href="#/mod/60fps" data-go="60fps"><span data-i18n="hero.cta">Grab the 60 fps mod</span></a>
+              <a class="btn btn--steel" href="#install" data-i18n="hero.cta2">How to install</a>
+            </div>
+          </div>
+        </div>
+
+        <figure class="scope rise" data-i18n-attr="aria-label:scope.label" aria-label="Sonar scope. Each contact is a mod.">
+          <div class="scope__bezel">
+            <div class="scope__glass">
+              <div class="scope__rings" aria-hidden="true"></div>
+              <span class="scope__dir scope__dir--n" aria-hidden="true">N</span>
+              <span class="scope__dir scope__dir--e" aria-hidden="true">E</span>
+              <span class="scope__dir scope__dir--s" aria-hidden="true">S</span>
+              <span class="scope__dir scope__dir--w" aria-hidden="true">W</span>
+              <div class="scope__sweep" aria-hidden="true"></div>
+              <ul class="scope__blips" id="blips" data-i18n-attr="aria-label:scope.group" aria-label="Sonar contacts"></ul>
+            </div>
+          </div>
+          <figcaption class="scope__lcd" id="lcd" aria-live="off"></figcaption>
+        </figure>
+      </div>
+    </section>
+
+    <!-- CATALOGUE -->
+    <section class="cat" id="catalogue" aria-labelledby="cat-h">
+      <div class="wrap">
+        <h2 id="cat-h" class="h2" data-i18n="cat.title">What's docked</h2>
+
+        <div class="toolbar plate rivets">
+          <div class="chips" id="chips" role="group" data-i18n-attr="aria-label:cat.filter" aria-label="Filter the catalogue"></div>
+          <div class="search">
+            <label for="q" data-i18n="cat.search">Search the sonar</label>
+            <input id="q" type="search" autocomplete="off" data-i18n-attr="placeholder:cat.search.ph" placeholder="Type a name">
+          </div>
+        </div>
+
+        <div class="console">
+          <div class="console__list">
+            <p class="count" id="cat-count" aria-live="polite"></p>
+            <ul class="rows" id="mod-list" data-i18n-attr="aria-label:cat.list" aria-label="Mods"></ul>
+          </div>
+          <div class="console__brief plate rivets">
+            <div id="briefing" class="briefing" aria-live="polite"></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- FRAME LAB -->
+    <section class="lab" id="lab" aria-labelledby="lab-h">
+      <div class="wrap">
+        <div class="lab__head">
+          <h2 id="lab-h" class="h2" data-i18n="lab.title">Same speed, twice the frames</h2>
+          <p data-i18n="lab.body">Same sub, same speed, two windows. The left one redraws 30 times a second, the right one 60.</p>
+        </div>
+
+        <div class="bays">
+          <figure class="bay">
+            <div class="port rivets" role="img" data-i18n-attr="aria-label:lab.window.l" aria-label="Submarine redrawn 30 times a second">
+              <div class="port__sea" id="lane-l"><img class="port__sub" id="sub-l" src="assets/img/art/sub-side.webp" alt="" width="640" height="284"></div>
+            </div>
+            <figcaption><b class="stencil">30</b><span><strong data-i18n="lab.left">Stock 3DS</strong><br><span class="rate" data-i18n="lab.rate" data-i18n-n="30">30</span></span></figcaption>
+          </figure>
+          <figure class="bay bay--lead">
+            <div class="port rivets" role="img" data-i18n-attr="aria-label:lab.window.r" aria-label="Submarine redrawn 60 times a second">
+              <div class="port__sea" id="lane-r"><img class="port__sub" id="sub-r" src="assets/img/art/sub-side.webp" alt="" width="640" height="284"></div>
+            </div>
+            <figcaption><b class="stencil">60</b><span><strong data-i18n="lab.right">With the mod</strong><br><span class="rate" data-i18n="lab.rate" data-i18n-n="60">60</span></span></figcaption>
+          </figure>
+        </div>
+
+        <div class="lab__ctl">
+          <button class="btn btn--steel" id="lab-play" type="button" aria-pressed="true" data-i18n="lab.pause">Pause</button>
+          <button class="btn btn--steel" id="lab-slow" type="button" aria-pressed="false" data-i18n="lab.slow">Slow-mo x10</button>
+          <p class="fine" id="lab-screen"></p>
+        </div>
+        <p class="lab__note" data-i18n="lab.note">If your screen does 60 Hz or more, the right window looks way smoother. That's all the mod does: it redraws more often. It doesn't make the game run faster.</p>
+      </div>
+    </section>
+
+    <!-- INSTALL -->
+    <section class="inst" id="install" aria-labelledby="inst-h">
+      <div class="wrap">
+        <h2 id="inst-h" class="h2" data-i18n="inst.title">Three steps, that's it</h2>
+
+        <ol class="steps">
+          <li class="step step--a plate rivets">
+            <img class="step__n" src="assets/img/ui/tab-level0-on.png" alt="1" width="60" height="80">
+            <div><h3 data-i18n="inst.1">Close Azahar.</h3><p data-i18n="inst.1d">The mod loads when the game boots, so the emulator has to be closed first.</p></div>
+          </li>
+          <li class="step step--b plate rivets">
+            <img class="step__n" src="assets/img/ui/tab-level1-on.png" alt="2" width="60" height="80">
+            <div>
+              <h3 data-i18n="inst.2">Drag the zip's contents into your pack folder.</h3>
+              <p data-i18n="inst.2d">That's the folder with LANCER.bat or LANCER.command in it. If it asks to merge folders, say yes. Nothing gets replaced.</p>
+              <figure class="tree">
+                <figcaption data-i18n="inst.tree">Where the files end up</figcaption>
+                <ul class="tree__list">
+                  <li><span data-i18n="inst.tree.root">your pack folder</span>/
+                    <ul>
+                      <li>LANCER.bat</li>
+                      <li>emulator/
+                        <ul><li>user/
+                          <ul><li class="is-new">load/mods/00040000000D7E00/exefs/<b>code.ips</b> <em data-i18n="inst.new">new</em></li></ul>
+                        </li></ul>
+                      </li>
+                      <li class="is-new">tools/60fps/source/ <em data-i18n="inst.new">new</em></li>
+                      <li class="is-new">LISEZ-MOI_60FPS.txt <em data-i18n="inst.new">new</em></li>
+                    </ul>
+                  </li>
+                </ul>
+              </figure>
+            </div>
+          </li>
+          <li class="step step--c plate rivets">
+            <img class="step__n" src="assets/img/ui/tab-level2-on.png" alt="3" width="60" height="80">
+            <div><h3 data-i18n="inst.3">Launch the game like always.</h3><p data-i18n="inst.3d">Azahar's status bar should say around 60 FPS.</p></div>
+          </li>
+        </ol>
+
+        <div class="speech speech--wide">
+          <img class="speech__face" src="assets/img/crew/crew-22.webp" alt="" width="72" height="72">
+          <div class="speech__box"><p data-i18n="inst.tip">Dragged the folder instead of what's inside it? Then the mod just sleeps. Open the folder first, then drag everything out of it.</p></div>
+        </div>
+
+        <div class="drawers">
+          <details class="drawer"><summary data-i18n="inst.d1">Got Azahar installed instead of the portable pack?</summary><p data-i18n="inst.d1b">Copy the zip's emulator/user/load folder into Azahar's data folder, so you end up with load/mods/00040000000D7E00/exefs/code.ips in there. On Windows that's %APPDATA%\Azahar. On a Mac it's ~/Library/Application Support/Azahar.</p></details>
+          <details class="drawer"><summary data-i18n="inst.d2">Which game version do I need?</summary><p data-i18n="inst.d2b">The 5.5.0 update, same as in the pack. On another version or region the patch would hit the wrong code, so don't install it. The original code it expects has SHA-256 0BE9B7D2B192DFDEFC29BF6D032DD8E12A45650215B908656F116B9ACFA59F39.</p></details>
+          <details class="drawer"><summary data-i18n="inst.d3">My savestate looks unchanged</summary><p data-i18n="inst.d3b">A savestate made without the mod still carries the old code. Make a fresh one with the mod on.</p></details>
+        </div>
+      </div>
+    </section>
+
+    <!-- ABOUT -->
+    <section class="about" id="about" aria-labelledby="about-h">
+      <div class="about__art"><img src="assets/img/art/dock.webp" alt="" width="1600" height="960" loading="lazy"></div>
+      <div class="wrap">
+        <div class="about__plate plate rivets">
+          <h2 id="about-h" class="h2" data-i18n="about.title">About this dock</h2>
+          <p data-i18n="about.body">Fan project, nothing to do with Nintendo or Vitei. The mods here are tiny patches with no game files inside, so you need your own copy of the game. Steel Diver: Sub Wars and its art belong to Nintendo and Vitei. The pictures on this site come from the game, shown as a tribute.</p>
+          <p><a class="link" href="https://github.com/dizcat-O/Dizcat-s-Steel-Diver-Sub-Wars-Mod-Manager" rel="noopener" data-i18n="about.3ds">On a real 3DS? Dizcat's Steel Diver Mod Manager is the console version.</a></p>
+          <p><a class="link" href="https://github.com/dizcat-O/Steel-Diver-Sub-Wars-Emulator-Mod-Manager-Website" rel="noopener" data-i18n="about.source">Source of this site</a></p>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="foot">
+    <div class="wrap">
+      <ul class="rack" data-i18n-attr="aria-label:foot.rack" aria-label="Emblems from the game's own paint set">
+        <li><img src="assets/img/emblems/e01.png" alt="" width="32" height="32"></li><li><img src="assets/img/emblems/e02.png" alt="" width="32" height="32"></li><li><img src="assets/img/emblems/e03.png" alt="" width="32" height="32"></li><li><img src="assets/img/emblems/e05.png" alt="" width="32" height="32"></li><li><img src="assets/img/emblems/e06.png" alt="" width="32" height="32"></li><li><img src="assets/img/emblems/e09.png" alt="" width="32" height="32"></li><li><img src="assets/img/emblems/e14.png" alt="" width="32" height="32"></li><li><img src="assets/img/emblems/e15.png" alt="" width="32" height="32"></li><li><img src="assets/img/emblems/e16.png" alt="" width="32" height="32"></li><li><img src="assets/img/emblems/e17.png" alt="" width="32" height="32"></li><li><img src="assets/img/emblems/e20.png" alt="" width="32" height="32"></li><li><img src="assets/img/emblems/e22.png" alt="" width="32" height="32"></li><li><img src="assets/img/emblems/e25.png" alt="" width="32" height="32"></li><li><img src="assets/img/emblems/e27.png" alt="" width="32" height="32"></li><li><img src="assets/img/emblems/e29.png" alt="" width="32" height="32"></li><li><img src="assets/img/emblems/e31.png" alt="" width="32" height="32"></li>
+      </ul>
+      <p class="fine" data-i18n="about.fonts">Type: Big Shoulders by Patric King, SIL Open Font License 1.1. Mods and site by dizcat-O.</p>
+    </div>
+  </footer>
+
+  <p class="sr" id="live" role="status" aria-live="polite"></p>
+
+  <noscript>
+    <p class="noscript">The mod browser needs JavaScript. No worries, the 60 fps mod for Steel Diver: Sub Wars on Azahar is right here: <a href="downloads/SteelDiver_60FPS_A_GLISSER.zip">SteelDiver_60FPS_A_GLISSER.zip</a>. Unzip it, then drag everything inside into your pack folder, next to LANCER.bat.</p>
+  </noscript>
+
+  <script src="data/mods.js"></script>
+  <script src="assets/js/i18n.js"></script>
+  <script src="assets/js/app.js"></script>
+  <script src="assets/js/lab.js"></script>
+</body>
+</html>
