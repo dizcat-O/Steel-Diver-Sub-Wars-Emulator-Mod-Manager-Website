@@ -1,7 +1,7 @@
 /* Dizcat's SDSW PC Mods. Colours, plates and portraits come from Steel Diver's own files. */
 
-@font-face { font-family: "Steel W7"; src: url("../fonts/SteelW7.ttf?v=2") format("truetype"); font-display: swap; }
-@font-face { font-family: "Steel W5"; src: url("../fonts/SteelW5.ttf?v=2") format("truetype"); font-display: swap; }
+@font-face { font-family: "Steel W7"; src: url("../fonts/SteelW7.ttf?v=3") format("truetype"); font-display: swap; }
+@font-face { font-family: "Steel W5"; src: url("../fonts/SteelW5.ttf?v=3") format("truetype"); font-display: swap; }
 
 :root {
   color-scheme: dark;
