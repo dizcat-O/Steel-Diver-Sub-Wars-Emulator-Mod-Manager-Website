@@ -9,7 +9,7 @@
 window.SD_MODS = [
   {
     id: "60fps",
-    version: "1.0.0",
+    version: "1.0.1",
     date: "2026-11-30",
     cover: "assets/img/art/cover-60fps.webp",
     cover600: "assets/img/art/cover-60fps-600.webp",
@@ -27,7 +27,8 @@ window.SD_MODS = [
     limits: [
       "Radar, levers and the top HUD stay at 30 fps, so the interface doesn't run fast.",
       "Something that suddenly changes direction can overshoot by half a step for one frame.",
-      "Your PC needs to hold full speed already: the mod doubles the drawing work."
+      "Your PC needs to hold full speed already: the mod doubles the drawing work.",
+      "Online matches: 1.0.1 stops the mod from clashing with the network thread, but it was only tested solo. Tell me if it still looks off."
     ],
     checks: [
       { key: "Emulator", value: "Azahar 2127.0.1", state: "ok" },
@@ -42,8 +43,8 @@ window.SD_MODS = [
     files: {
       file: "downloads/SteelDiver_60FPS_A_GLISSER.zip",
       name: "SteelDiver_60FPS_A_GLISSER.zip",
-      bytes: 11319,
-      sha256: "47664e34d2f35ab4dc47d4cd8509b4aaaad15ad55ef4e79b9aaa0de358171c3d"
+      bytes: 11927,
+      sha256: "940121861efe1faeb0cbc8f169366b6feb7dbac85d69c5517eec9ba2a5942d6b"
     },
     faq: [
       { q: "Got Azahar installed instead of the portable pack?", a: "Copy the zip's emulator/user/load folder into Azahar's data folder, so you end up with load/mods/00040000000D7E00/exefs/code.ips in there. On Windows that's %APPDATA%\\Azahar. On a Mac it's ~/Library/Application Support/Azahar." },
