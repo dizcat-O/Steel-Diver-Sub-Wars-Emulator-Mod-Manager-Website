@@ -9,7 +9,7 @@
     silver: "Silver medal: tested on one setup",
     gold: "Gold medal: tested on Windows, Mac, both renderers and online"
   };
-  var TITLES = { home: "Dizcat's SDSW PC Mods", mods: "Mods | Dizcat's SDSW PC Mods" };
+  var TITLES = { home: "Dizcat's SDSW PC Mods", mods: "Mods | Dizcat's SDSW PC Mods", emulator: "Emulator | Dizcat's SDSW PC Mods" };
 
   function el(tag, cls, text) {
     var n = document.createElement(tag);
@@ -40,6 +40,34 @@
       li.appendChild(a);
       ul.appendChild(li);
     });
+  }
+
+  /* ---------- emulator page: packs ---------- */
+  function renderPacks() {
+    var ul = $("#packs");
+    ul.textContent = "";
+    (window.SD_PACKS || []).forEach(function (p) {
+      var li = el("li", "pack plate rivets");
+      li.appendChild(el("h3", null, p.name));
+      li.appendChild(el("p", null, p.note));
+      var a = el("a", "btn btn--brass", "Download zip");
+      a.href = p.file; a.setAttribute("download", p.name_file || "");
+      li.appendChild(a);
+      ul.appendChild(li);
+      if (location.protocol === "file:" || !window.fetch) return;
+      fetch(p.file, { method: "HEAD" }).then(function (r) {
+        if (r.ok) {
+          var n = Number(r.headers.get("content-length"));
+          if (n) a.appendChild(el("span", "btn__sub", (n / 1048576).toFixed(0) + " MB"));
+        } else { soon(a); }
+      }, function () { soon(a); });
+    });
+  }
+  function soon(a) {
+    a.textContent = "Coming soon";
+    a.className = "btn btn--steel";
+    a.setAttribute("aria-disabled", "true");
+    a.removeAttribute("href"); a.removeAttribute("download");
   }
 
   /* ---------- one mod ---------- */
@@ -149,22 +177,24 @@
   }
 
   /* ---------- routing ---------- */
-  var views = { home: $("#view-home"), mods: $("#view-mods"), mod: $("#view-mod") };
+  var views = { home: $("#view-home"), mods: $("#view-mods"), emulator: $("#view-emulator"), mod: $("#view-mod") };
 
   function route() {
     var h = location.hash, m = /^#\/mod\/([\w-]+)/.exec(h), name = "home", found = null;
     if (m && (found = mod(m[1]))) name = "mod";
     else if (/^#\/mods/.test(h)) name = "mods";
+    else if (/^#\/emulator/.test(h)) name = "emulator";
 
     Object.keys(views).forEach(function (k) { views[k].hidden = k !== name; });
     document.querySelectorAll("[data-nav]").forEach(function (a) {
-      var on = a.getAttribute("data-nav") === (name === "home" ? "home" : "mods");
+      var on = a.getAttribute("data-nav") === (name === "home" ? "home" : name === "mod" ? "mods" : name);
       if (on) a.setAttribute("aria-current", "page"); else a.removeAttribute("aria-current");
     });
 
     var focusEl;
     if (name === "mod") { renderMod(found); document.title = found.title + " | Dizcat's SDSW PC Mods"; focusEl = $("#mod-h"); }
     else if (name === "mods") { document.title = TITLES.mods; focusEl = $("#mods-h"); }
+    else if (name === "emulator") { document.title = TITLES.emulator; focusEl = $("#emu-h"); }
     else { document.title = TITLES.home; focusEl = $("#h1"); }
 
     window.scrollTo(0, 0);
@@ -184,5 +214,6 @@
 
   window.addEventListener("hashchange", route);
   renderTiles();
+  renderPacks();
   route();
 })();

@@ -54,3 +54,13 @@ window.SD_MODS = [
     ]
   }
 ];
+
+/* Emulator packs on the Emulator page. file = path in the repo (or a full URL, e.g. a GitHub Release asset). */
+window.SD_PACKS = [
+  { id: "windows", name: "Windows", file: "downloads/emulator/SteelDiver_Pack.zip", name_file: "SteelDiver_Pack.zip",
+    note: "Portable Azahar, ready to go. Unzip it anywhere, then run LANCER.bat." },
+  { id: "macos", name: "macOS", file: "downloads/emulator/SteelDiver_Pack_Mac.zip", name_file: "SteelDiver_Pack_Mac.zip",
+    note: "Unzip it, then run LANCER.command. If macOS refuses, right-click it and pick Open." },
+  { id: "android", name: "Android", file: "downloads/emulator/SteelDiver_Pack_Android.zip", name_file: "SteelDiver_Pack_Android.zip",
+    note: "Azahar APK plus the data folder. Install the APK, then pick the folder in the app. Not tested on a phone yet." }
+];

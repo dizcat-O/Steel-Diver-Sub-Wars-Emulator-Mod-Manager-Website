@@ -88,6 +88,16 @@ a { color: var(--brass-400); }
 .tile__body h3 { font-size: 2rem; text-transform: uppercase; }
 .tile__body p { margin: 0.3rem 0 0; color: var(--brass-400); font: 700 1.25rem/1.15 var(--font-display); text-transform: uppercase; letter-spacing: 0.03em; }
 
+/* emulator page */
+.lead { margin: 0.8rem 0 0; font-size: 1.2rem; }
+.hero__cta { display: flex; flex-wrap: wrap; gap: 0.9rem; }
+.packs { list-style: none; margin: 2rem 0 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 16rem), 1fr)); gap: 1.6rem; }
+.pack { padding: 1.6rem 1.4rem 1.5rem; display: grid; gap: 1rem; align-content: start; }
+.pack h3 { font-size: 2.2rem; text-transform: uppercase; }
+.pack p { margin: 0; }
+.pack .btn { width: 100%; align-self: end; }
+.btn[aria-disabled="true"] { opacity: 0.6; cursor: not-allowed; pointer-events: none; }
+
 /* one mod */
 .back { display: inline-block; margin-bottom: 1rem; font: 700 1.2rem/1 var(--font-display); letter-spacing: 0.06em; text-transform: uppercase; }
 .mod__head { display: flex; flex-wrap: wrap; align-items: end; justify-content: space-between; gap: 0.8rem 1.5rem; }
