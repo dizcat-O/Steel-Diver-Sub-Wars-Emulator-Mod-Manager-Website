@@ -17,7 +17,7 @@
     if (text != null) n.textContent = text;
     return n;
   }
-  function kb(b) { return (b / 1024).toFixed(1) + " KB"; }
+  function kb(b) { return b >= 1048576 ? (b / 1048576).toFixed(1) + " MB" : (b / 1024).toFixed(1) + " KB"; }
   function mod(id) { return MODS.filter(function (m) { return m.id === id; })[0]; }
 
   /* ---------- mods page: tiles ---------- */

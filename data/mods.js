@@ -53,6 +53,51 @@ window.SD_MODS = [
       { q: "My savestate looks unchanged", a: "A savestate made without the mod still carries the old code. Make a fresh one with the mod on." },
       { q: "How do I turn it off?", a: "Rename emulator/user/load/mods/00040000000D7E00/exefs/code.ips to code.ips.off, or delete the folder 00040000000D7E00. It takes effect next time the game starts." }
     ]
+  },
+  {
+    id: "hdtextures",
+    version: "1.0.1",
+    date: "2026-12-01",
+    cover: "assets/img/art/cover-hdtex.webp",
+    cover600: "assets/img/art/cover-hdtex-600.webp",
+    crew: "crew-23",
+    medal: "silver",
+    title: "HD textures",
+    tagline: "Sharper menus, radar and subs.",
+    summary: "534 of the game's textures (menus, buttons, medals, HUD, radar, compass, sub hulls, seabed and effects from missions 1 and 2) enlarged 4x. Each one gets whichever method matches the original best when tested on a shrunken copy: a careful sharpening filter or one of three AI upscalers, always with the original colours kept. Azahar swaps them in as the game loads. Best with a 3x or 4x internal resolution.",
+    crewSays: "Same picture, just less fuzz. The radar finally has edges.",
+    steps: [
+      { title: "Close Azahar.", text: "The textures load when the game boots, so the emulator has to be closed first." },
+      { title: "Drag the zip's contents into your pack folder.", text: "That's the folder with LANCER.bat or LANCER.command in it. If it asks to merge folders, say yes. Nothing gets replaced. Open the zip first and drag what's inside, not the zip's folder." },
+      { title: "Turn on custom textures.", text: "In Azahar go to Emulation, Configure, Graphics, Utility and tick \"Use custom textures\". Tick \"Preload custom textures\" too, so nothing pops in late. Azahar ships with both off, so the pack does nothing until you do this." },
+      { title: "Launch the game like always.", text: "Set the internal resolution to 3x or 4x (Graphics) to see the difference. At 1x there is not much to see." }
+    ],
+    limits: [
+      "Only the 534 textures captured in the menus, the submarine screens and missions 1 and 2 are covered. Text the game draws itself, Mii pictures, and anything only seen in missions 3 and up or in multiplayer maps stay as they were.",
+      "A few fine patterns (like the diagonal stripes of a selected list row) come out smoother than the original.",
+      "It needs about 0.7 GB of extra graphics memory. It works together with the 60 FPS mod.",
+      "AI enlargement adds plausible detail, it does not bring back the artists' originals."
+    ],
+    checks: [
+      { key: "Emulator", value: "Azahar 2127.0.1", state: "ok" },
+      { key: "Game", value: "Update 5.5.0 installed", state: "required" },
+      { key: "Windows", value: "Windows", state: "ok" },
+      { key: "macOS", value: "Not run on a real Mac", state: "no-test" },
+      { key: "Renderer", value: "Vulkan", state: "ok" },
+      { key: "Renderer", value: "OpenGL", state: "no-test" },
+      { key: "Setting", value: "Use custom textures must be ticked", state: "required" }
+    ],
+    files: {
+      file: "https://github.com/dizcat-O/Steel-Diver-Sub-Wars-Emulator-Mod-Manager-Website/releases/download/mods-v1/SteelDiver_HD_Textures_A_GLISSER.zip",
+      name: "SteelDiver_HD_Textures_A_GLISSER.zip",
+      bytes: 81681112,
+      sha256: "7da236c999b870b5a4bb428118246de5ad15d77851abed105bffcdc7b51211a3"
+    },
+    faq: [
+      { q: "I see no difference", a: "Check that \"Use custom textures\" is ticked in Azahar (Graphics, Utility), then restart the game. Also raise the internal resolution to 3x or 4x: at 1x the screen is too small to show it." },
+      { q: "Which game version do I need?", a: "The 5.5.0 update, same as in the pack. The files are named after Azahar's hash of each original texture, so another version or region may not match." },
+      { q: "How do I turn it off?", a: "Untick \"Use custom textures\" in Azahar, or delete emulator/user/load/textures/00040000000D7E00." }
+    ]
   }
 ];
 
