@@ -129,6 +129,13 @@
       var d = el("div"); d.appendChild(el("dt", null, f[0])); d.appendChild(el("dd", null, f[1])); facts.appendChild(d);
     });
     card.appendChild(facts);
+    if (m.both) {   /* second download: this mod and its partner in one zip */
+      var both = el("a", "btn btn--steel btn--small", m.both.label || "Both mods in one zip");
+      both.href = m.both.file; both.setAttribute("download", m.both.name);
+      both.appendChild(el("span", "btn__sub", kb(m.both.bytes)));
+      card.appendChild(both);
+      card.appendChild(el("p", "dl__note", "Install only one of the zips: they all use the same patch file, so a second one replaces the first."));
+    }
     top.appendChild(card);
     root.appendChild(top);
 
@@ -166,11 +173,17 @@
     });
     drawers.appendChild(drawer("Tested on", dl));
 
-    var sha = el("div", "sha");
-    sha.appendChild(el("span", "sha__k", "SHA-256"));
-    sha.appendChild(el("code", null, m.files.sha256));
-    var cp = el("button", "btn btn--steel btn--small", "Copy"); cp.type = "button"; cp.dataset.copy = m.files.sha256;
-    sha.appendChild(cp);
+    function shaRow(label, hash) {
+      var row = el("div", "sha");
+      row.appendChild(el("span", "sha__k", label));
+      row.appendChild(el("code", null, hash));
+      var cp = el("button", "btn btn--steel btn--small", "Copy"); cp.type = "button"; cp.dataset.copy = hash;
+      row.appendChild(cp);
+      return row;
+    }
+    var sha = el("div");
+    sha.appendChild(shaRow(m.both ? "This zip" : "SHA-256", m.files.sha256));
+    if (m.both) sha.appendChild(shaRow("Both in one zip", m.both.sha256));
     drawers.appendChild(drawer("Check your download", sha));
 
     m.faq.forEach(function (f) { drawers.appendChild(drawer(f.q, el("p", null, f.a))); });
