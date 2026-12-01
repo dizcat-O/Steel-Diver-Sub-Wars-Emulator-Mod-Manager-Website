@@ -57,7 +57,6 @@ window.SD_MODS = [
   },
   {
     id: "freecam",
-    badge: "New",
     version: "1.0.1",
     date: "2026-12-01",
     cover: "assets/img/art/cover-freecam.webp",
@@ -101,6 +100,55 @@ window.SD_MODS = [
       { q: "Got Azahar installed instead of the portable pack?", a: "Copy the zip's emulator/user/load folder into Azahar's data folder, so you end up with load/mods/00040000000D7E00/exefs/code.ips in there. On Windows that's %APPDATA%\\Azahar. On a Mac it's ~/Library/Application Support/Azahar." },
       { q: "Which game version do I need?", a: "The 5.5.0 update, same as in the pack. On another version or region the patch would hit the wrong code, so don't install it. The original code it expects has SHA-256 0BE9B7D2B192DFDEFC29BF6D032DD8E12A45650215B908656F116B9ACFA59F39." },
       { q: "How do I turn it off?", a: "Rename emulator/user/load/mods/00040000000D7E00/exefs/code.ips to code.ips.off, or delete the folder 00040000000D7E00. It takes effect next time the game starts." }
+    ]
+  },
+  {
+    id: "marica",
+    badge: "New",
+    version: "1.0.0",
+    date: "2026-12-01",
+    cover: "assets/img/art/cover-marica.webp",
+    cover600: "assets/img/art/cover-marica-600.webp",
+    crew: "crew-23",
+    medal: "none",
+    title: "Lancia Marica",
+    tagline: "A 1969 Italian coupe in the Garfish's seat.",
+    summary: "The first submarine now is a Lancia Flaminia Marica, the 1969 Ghia coupe: its own low-poly model, paint zones and name in the menus. It replaces the Garfish on your side only. Players who don't have the mod still see a normal Garfish online, because the game only sends the names of the model and each player loads them from his own files.",
+    crewSays: "Parking is easy. Diving is the hard part.",
+    steps: [
+      { title: "Close Azahar.", text: "The mod loads when the game boots, so the emulator has to be closed first." },
+      { title: "Drag the zip's contents into your pack folder.", text: "That's the folder with LANCER.bat or LANCER.command in it. If it asks to merge folders, say yes. Nothing gets replaced. Open the zip first and drag what's inside, not the zip's folder." },
+      { title: "Launch the game and press Y on the main menu.", text: "The first submarine is now the Lancia Marica. Pick colours in the Pattern tab: the body takes your first colour." }
+    ],
+    limits: [
+      "It replaces the Garfish slot, so the Garfish is gone for you while the mod is installed. Stats are the Garfish's: only the hit area is a little longer and wider.",
+      "Not tested in a real online match, on OpenGL, on a real Mac or on a real console yet.",
+      "The menu name is changed in English and French only. Other languages keep the name Garfish but still show the car.",
+      "In first person you see a flat bonnet, not the cabin: the camera sits right above the car.",
+      "The zip contains modified copies of a few game files (the Garfish model and paint mask, two small data files, four text files). You need your own copy of the game."
+    ],
+    checks: [
+      { key: "Emulator", value: "Azahar 2127.0.1", state: "ok" },
+      { key: "Game", value: "Update 5.5.0 installed", state: "required" },
+      { key: "Windows", value: "Windows", state: "ok" },
+      { key: "macOS", value: "Not run on a real Mac", state: "no-test" },
+      { key: "Renderer", value: "Vulkan", state: "ok" },
+      { key: "Renderer", value: "OpenGL", state: "no-test" },
+      { key: "Online", value: "Not tested in a real match", state: "no-test" }
+    ],
+    files: {
+      file: "downloads/SteelDiver_LanciaMarica_A_GLISSER.zip",
+      name: "SteelDiver_LanciaMarica_A_GLISSER.zip",
+      bytes: 566873,
+      sha256: "853bcb46f7962143adc778424e3ebff153dc0f647094144146b519645b253a89"
+    },
+    faq: [
+      { q: "Do other players see the car?", a: "Players with the mod see it. Players without it see a normal Garfish: the game only sends the names of the model and the colours, and each player loads the model from his own files. Not tested in a real match yet." },
+      { q: "Can I use it with the 60 FPS and free camera mods?", a: "Yes. Those mods use the exefs folder, this one uses romfs, so they sit side by side and you can install them in any order." },
+      { q: "Got Azahar installed instead of the portable pack?", a: "Copy the zip's emulator/user/load folder into Azahar's data folder, so you end up with load/mods/00040000000D7E00/romfs in there. On Windows that's %APPDATA%\\Azahar. On a Mac it's ~/Library/Application Support/Azahar." },
+      { q: "Which game version do I need?", a: "The 5.5.0 update, same as in the pack. The files are copies of that version's files, so another version or region may not match." },
+      { q: "How do I change the car's colour?", a: "Main menu, Y (Submarine), then the Pattern tab: the paint takes your first colour, the other zones stay black and white." },
+      { q: "How do I turn it off?", a: "Rename emulator/user/load/mods/00040000000D7E00/romfs to romfs.off. Don't delete the 00040000000D7E00 folder, the 60 FPS and free camera mods live in it. It takes effect next time the game starts." }
     ]
   },
   {
