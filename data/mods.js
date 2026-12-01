@@ -9,15 +9,15 @@
 window.SD_MODS = [
   {
     id: "60fps",
-    version: "1.0.2",
-    date: "2026-11-30",
+    version: "1.1.0",
+    date: "2026-12-01",
     cover: "assets/img/art/cover-60fps.webp",
     cover600: "assets/img/art/cover-60fps-600.webp",
     crew: "crew-23",
     medal: "silver",
-    title: "60 FPS render",
-    tagline: "Twice the frames. Same speed.",
-    summary: "The 3DS game draws 30 pictures a second. This mod squeezes in an extra one between every game step, with the camera, subs and torpedoes nudged half a step ahead. Movement and camera turns come out smooth at 60 fps, while the game logic, mission timers and network code stay at 30 steps a second.",
+    title: "60 FPS + free camera",
+    tagline: "Twice the frames. Same speed. Plus a spectator camera.",
+    summary: "The 3DS game draws 30 pictures a second. This mod squeezes in an extra one between every game step, with the camera, subs and torpedoes nudged half a step ahead. Movement and camera turns come out smooth at 60 fps, while the game logic, mission timers and network code stay at 30 steps a second. New in 1.1.0: a free camera for watching online matches. While you spectate, press L and R together, fly around with the pad, and press L and R again to hand the camera back to the game. A small panel on the bottom screen lists the controls.",
     crewSays: "Nothing speeds up, promise. I checked the clock: one second per second.",
     steps: [
       { title: "Close Azahar.", text: "The mod loads when the game boots, so the emulator has to be closed first." },
@@ -29,7 +29,8 @@ window.SD_MODS = [
       "Something that suddenly changes direction can overshoot by half a step for one frame.",
       "Your PC needs to hold full speed already: the mod draws twice as many frames. If it drops below 100%, lower the internal resolution in Azahar.",
       "Keep Azahar's 3D on Off (it is in the pack). 1.0.2 skips the game's right-eye picture, which only 3D mode uses, to save a good chunk of the drawing work.",
-      "Online play: one multiplayer match tested at a steady 60 fps. Tell me if it looks off on your setup."
+      "Online play: one multiplayer match tested at a steady 60 fps. Tell me if it looks off on your setup.",
+      "The free camera only works while you spectate an online match. It was tested in solo missions with a test build, not yet in a real match, so tell me how it goes there."
     ],
     checks: [
       { key: "Emulator", value: "Azahar 2127.0.1", state: "ok" },
@@ -38,16 +39,18 @@ window.SD_MODS = [
       { key: "macOS", value: "Files checked, emulator never run on a real Mac", state: "partial" },
       { key: "Renderer", value: "Vulkan", state: "ok" },
       { key: "Renderer", value: "OpenGL", state: "no-test" },
+      { key: "Free camera", value: "Tested in solo missions, not yet in a real spectated match", state: "partial" },
       { key: "Online", value: "Online match: one tested at 60 fps", state: "ok" },
       { key: "3D", value: "3D mode: not supported, keep Azahar 3D Off", state: "no" }
     ],
     files: {
       file: "downloads/SteelDiver_60FPS_A_GLISSER.zip",
       name: "SteelDiver_60FPS_A_GLISSER.zip",
-      bytes: 12644,
-      sha256: "834fc603597d2c8a9bad70161c651e95434ee9fcbfd357c8ffd4d7ba2e1cb1f7"
+      bytes: 20163,
+      sha256: "59a1233ae007d79f7a4792329c1b48ae536552f2a3c1c9f5252ae105b993fe90"
     },
     faq: [
+      { q: "How do I use the free camera?", a: "Only while you spectate an online match: press L and R together to take the camera, and again to give it back. Circle pad moves (forward, back, sideways), D-pad turns and looks up or down, A and B go up and down, hold X to go 4x faster and Y to go slower. The game ignores your buttons while it is on, and above the water you get the surface world, below it the underwater one." },
       { q: "Got Azahar installed instead of the portable pack?", a: "Copy the zip's emulator/user/load folder into Azahar's data folder, so you end up with load/mods/00040000000D7E00/exefs/code.ips in there. On Windows that's %APPDATA%\\Azahar. On a Mac it's ~/Library/Application Support/Azahar." },
       { q: "Which game version do I need?", a: "The 5.5.0 update, same as in the pack. On another version or region the patch would hit the wrong code, so don't install it. The original code it expects has SHA-256 0BE9B7D2B192DFDEFC29BF6D032DD8E12A45650215B908656F116B9ACFA59F39." },
       { q: "My savestate looks unchanged", a: "A savestate made without the mod still carries the old code. Make a fresh one with the mod on." },
