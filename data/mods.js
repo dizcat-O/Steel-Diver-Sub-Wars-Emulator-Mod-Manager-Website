@@ -105,27 +105,29 @@ window.SD_MODS = [
   {
     id: "marica",
     badge: "New",
-    version: "1.1.0",
+    version: "1.2.0",
     date: "2026-12-01",
     cover: "assets/img/art/cover-marica.webp",
     cover600: "assets/img/art/cover-marica-600.webp",
     crew: "crew-23",
     medal: "none",
     title: "Lancia Marica",
-    tagline: "A 1969 Italian coupe in the Garfish's seat.",
-    summary: "The first submarine now is a Lancia Flaminia Marica, the 1969 Ghia coupe: its own low-poly model, hand-painted textures (1024x512 on Azahar), its own stats and name in the menus. It replaces the Garfish on your side only. Players who don't have the mod still see a normal Garfish online, because the game only sends the names of the model and each player loads them from his own files.",
+    tagline: "A 1969 Italian coupe, in the first sub slot.",
+    summary: "The first submarine now is a Lancia Flaminia Marica, the 1969 Ghia coupe: its own low-poly model, hand-painted textures (1024x512 on Azahar), its own stats and name in the menus. It takes the Garfish's slot in your submarine menu. Online, the game only sends the name of each sub's model and everyone loads it from his own files. The car is stored in two unused test models of the game, so a player without the mod who picks the Garfish stays a normal Garfish on your screen, and you only see the car on players who have the mod.",
     crewSays: "Parking is easy. Diving is the hard part.",
     steps: [
       { title: "Close Azahar.", text: "The mod loads when the game boots, so the emulator has to be closed first." },
       { title: "Drag the zip's contents into your pack folder.", text: "That's the folder with LANCER.bat or LANCER.command in it. If it asks to merge folders, say yes. Nothing gets replaced. Open the zip first and drag what's inside, not the zip's folder." },
-      { title: "Launch the game and press Y on the main menu.", text: "The first submarine is now the Lancia Marica. Pick colours in the Pattern tab: the body takes your first colour." }
+      { title: "Launch the game and press Y on the main menu.", text: "The first submarine is now the Lancia Marica, in silver by default." }
     ],
     limits: [
-      "It replaces the Garfish slot, so the Garfish is gone for you while the mod is installed. Its stats: 5 torpedoes, reload 6 s, strength B, turn 5, surface 7, submerged 9, durability 4, dive 7. The hit area is a little longer and wider.",
+      "It takes over the first submarine slot, so you cannot pick the real Garfish while the mod is installed. Its stats: 5 torpedoes, reload 6 s, strength B, turn 5, surface 7, submerged 9, durability 4, dive 7. The hit area is a little longer and wider.",
+      "A player without the mod sees your sub as the game's plain grey training submarine, not as a Garfish: the game offers no way to show a Garfish to them without also showing the car in the wrong places on your side.",
       "Not tested in a real online match, on OpenGL, on a real Mac or on a real console yet.",
+      "Coming from 1.1.0? Delete romfs/models/n2ply_s001.bcmdl and n2ply_s001_prow.bcmdl from the mod folder, otherwise the real Garfish keeps looking like a car for you.",
       "The menu name is changed in English and French only. Other languages keep the name Garfish but still show the car.",
       "In first person you see a flat bonnet, not the cabin: the camera sits right above the car.",
-      "The zip contains modified copies of a few game files (the Garfish model and paint mask, two small data files, four text files) and one new HD texture. You need your own copy of the game."
+      "The zip contains modified copies of a few game files (two unused test models, the paint mask, small data files, menu scene files, four text files) and one new HD texture. You need your own copy of the game."
     ],
     checks: [
       { key: "Emulator", value: "Azahar 2127.0.1", state: "ok" },
@@ -139,16 +141,17 @@ window.SD_MODS = [
     files: {
       file: "downloads/SteelDiver_LanciaMarica_A_GLISSER.zip",
       name: "SteelDiver_LanciaMarica_A_GLISSER.zip",
-      bytes: 616042,
-      sha256: "c7c0d3bccc23f1042b1b44deac044c16e4f53993aa5cbd888056bb75e768cd5f"
+      bytes: 559531,
+      sha256: "786b5a5d8f654f1e5ece55d41204794c5292cfa23faa3b0fde894137b1ffbbdb"
     },
     faq: [
-      { q: "Do other players see the car?", a: "Players with the mod see it. Players without it see a normal Garfish: the game only sends the names of the model and the colours, and each player loads the model from his own files. Not tested in a real match yet." },
+      { q: "Do other players see the car?", a: "Only players who have the mod see it. The game sends just the name of each sub's model and every player loads it from his own files. The car lives in two unused test models, so a player without the mod who picks the Garfish is still a normal Garfish on your screen. They see your sub as the game's plain grey training submarine. Not tested in a real match yet." },
       { q: "Can I use it with the 60 FPS and free camera mods?", a: "Yes. Those mods use the exefs folder, this one uses romfs, so they sit side by side and you can install them in any order." },
       { q: "Got Azahar installed instead of the portable pack?", a: "Copy the zip's emulator/user/load folder into Azahar's data folder, so you end up with load/mods/00040000000D7E00/romfs in there. On Windows that's %APPDATA%\\Azahar. On a Mac it's ~/Library/Application Support/Azahar." },
+      { q: "I installed version 1.1.0, what do I do?", a: "Delete emulator/user/load/mods/00040000000D7E00/romfs/models/n2ply_s001.bcmdl and n2ply_s001_prow.bcmdl, then drag the new zip in. 1.1.0 had put the car in the Garfish's own files, 1.2.0 does not." },
       { q: "Does it work with the HD textures pack?", a: "Yes. The zip adds one 1024x512 texture to the same load/textures folder and a pack.json with the same options, nothing of the HD pack is replaced. Without custom textures turned on in Azahar you get the 256x128 version stored in the game file." },
       { q: "Which game version do I need?", a: "The 5.5.0 update, same as in the pack. The files are copies of that version's files, so another version or region may not match." },
-      { q: "How do I change the car's colour?", a: "Main menu, Y (Submarine), then the Pattern tab: the paint takes your first colour, the other zones stay black and white." },
+      { q: "How do I change the car's colour?", a: "The car comes in silver and the Pattern tab of the submarine menu is where colours are picked, but I have not checked how every pattern and colour looks on the car yet. Tell me if something looks wrong." },
       { q: "How do I turn it off?", a: "Rename emulator/user/load/mods/00040000000D7E00/romfs to romfs.off. Don't delete the 00040000000D7E00 folder, the 60 FPS and free camera mods live in it. It takes effect next time the game starts." }
     ]
   },
