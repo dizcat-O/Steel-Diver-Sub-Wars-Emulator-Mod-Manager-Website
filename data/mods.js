@@ -57,6 +57,7 @@ window.SD_MODS = [
   },
   {
     id: "freecam",
+    badge: "New",
     version: "1.0.0",
     date: "2026-12-01",
     cover: "assets/img/art/cover-freecam.webp",

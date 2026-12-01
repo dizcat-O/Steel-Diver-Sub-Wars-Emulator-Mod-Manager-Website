@@ -32,11 +32,21 @@
       var im = el("img"); im.src = m.cover; im.alt = ""; im.width = 1200; im.height = 480; im.loading = "lazy";
       if (m.cover600) { im.srcset = m.cover600 + " 600w, " + m.cover + " 1200w"; im.sizes = "(min-width: 700px) 24rem, 90vw"; }
       fig.appendChild(im);
+      if (m.badge) fig.appendChild(el("span", "tile__badge", m.badge));
+      if (m.medal && MEDALS[m.medal]) {
+        var mi = el("img", "tile__medal"); mi.src = "assets/img/ui/medal-" + m.medal + ".png"; mi.alt = MEDALS[m.medal]; mi.title = MEDALS[m.medal]; mi.width = 24; mi.height = 40;
+        fig.appendChild(mi);
+      }
       a.appendChild(fig);
       var body = el("div", "tile__body");
       body.appendChild(el("h3", null, m.title));
       body.appendChild(el("p", null, m.tagline));
       a.appendChild(body);
+      var meta = el("div", "tile__meta");
+      meta.appendChild(el("span", "tile__chip", "v" + m.version));
+      meta.appendChild(el("span", "tile__size", kb(m.files.bytes)));
+      meta.appendChild(el("span", "tile__go", "Details"));
+      a.appendChild(meta);
       li.appendChild(a);
       ul.appendChild(li);
     });
