@@ -41,7 +41,7 @@ window.SD_MODS = [
       { key: "Online", value: "Online match: one tested at 60 fps", state: "ok" },
       { key: "3D", value: "3D mode: not supported, keep Azahar 3D Off", state: "no" }
     ],
-    both: { label: "Download with the free camera", file: "downloads/SteelDiver_60FPS_FreeCamera_A_GLISSER.zip", name: "SteelDiver_60FPS_FreeCamera_A_GLISSER.zip", bytes: 20704, sha256: "ff3873995850ba88b96c2e1fbb38dfd09755e2a626f7a613ffe80d1db3ddbeec" },
+    both: { label: "Download with the free camera", file: "downloads/SteelDiver_60FPS_FreeCamera_A_GLISSER.zip", name: "SteelDiver_60FPS_FreeCamera_A_GLISSER.zip", bytes: 20917, sha256: "6ed20457dc8c999e1cd2530019f6960ce21c0f75d46f2aa489d65000f33eb339" },
     files: {
       file: "downloads/SteelDiver_60FPS_A_GLISSER.zip",
       name: "SteelDiver_60FPS_A_GLISSER.zip",
@@ -58,7 +58,7 @@ window.SD_MODS = [
   {
     id: "freecam",
     badge: "New",
-    version: "1.0.0",
+    version: "1.0.1",
     date: "2026-12-01",
     cover: "assets/img/art/cover-freecam.webp",
     cover600: "assets/img/art/cover-freecam-600.webp",
@@ -75,7 +75,7 @@ window.SD_MODS = [
     ],
     limits: [
       "It only works while you spectate an online match. In missions and menus, L and R do nothing.",
-      "Tested in solo missions with a test build, not yet in a real spectated match. Tell me how it goes there.",
+      "Version 1.0.0 never switched on in a real spectated match (it was waiting for the wrong signal). 1.0.1 reads the game's own \"you are out\" flag, checked against a live online match. The camera itself was only flown in solo missions with a test build, so tell me how it goes.",
       "The game still decides what to draw for its own camera, so far away objects can be missing, and the sea follows the sub rather than the free camera.",
       "It does not change the frame rate. Install only one of the three zips (60 FPS, free camera, both): they share one patch file."
     ],
@@ -86,14 +86,14 @@ window.SD_MODS = [
       { key: "macOS", value: "Not run on a real Mac", state: "no-test" },
       { key: "Renderer", value: "Vulkan", state: "ok" },
       { key: "Renderer", value: "OpenGL", state: "no-test" },
-      { key: "Spectating", value: "Tested in solo missions, not yet in a real spectated match", state: "partial" }
+      { key: "Spectating", value: "Spectate flag checked live, camera flown in solo missions", state: "partial" }
     ],
-    both: { label: "Download with 60 FPS", file: "downloads/SteelDiver_60FPS_FreeCamera_A_GLISSER.zip", name: "SteelDiver_60FPS_FreeCamera_A_GLISSER.zip", bytes: 20704, sha256: "ff3873995850ba88b96c2e1fbb38dfd09755e2a626f7a613ffe80d1db3ddbeec" },
+    both: { label: "Download with 60 FPS", file: "downloads/SteelDiver_60FPS_FreeCamera_A_GLISSER.zip", name: "SteelDiver_60FPS_FreeCamera_A_GLISSER.zip", bytes: 20917, sha256: "6ed20457dc8c999e1cd2530019f6960ce21c0f75d46f2aa489d65000f33eb339" },
     files: {
       file: "downloads/SteelDiver_FreeCamera_A_GLISSER.zip",
       name: "SteelDiver_FreeCamera_A_GLISSER.zip",
-      bytes: 19534,
-      sha256: "a7ba063b9f8db53d56ad4201e98de48c39fa23b2a96c5ee5929c7b92cad0b363"
+      bytes: 19748,
+      sha256: "1ae2f9be62c304b305e8375847aeb462f0902540c3faaaa17ae04655232610e8"
     },
     faq: [
       { q: "How do I use it?", a: "While you spectate an online match, press L and R together to take the camera, and again to give it back. Circle pad moves (forward, back, sideways), D-pad turns and looks up or down, A and B go up and down, hold X to go 4x faster and Y to go slower. The game ignores your buttons while it is on, and a panel on the bottom screen reminds you of the controls." },
