@@ -41,7 +41,7 @@ window.SD_MODS = [
       { key: "Online", value: "Online match: one tested at 60 fps", state: "ok" },
       { key: "3D", value: "3D mode: not supported, keep Azahar 3D Off", state: "no" }
     ],
-    both: { label: "Download with the free camera", file: "downloads/SteelDiver_60FPS_FreeCamera_A_GLISSER.zip", name: "SteelDiver_60FPS_FreeCamera_A_GLISSER.zip", bytes: 20917, sha256: "6ed20457dc8c999e1cd2530019f6960ce21c0f75d46f2aa489d65000f33eb339" },
+    both: { label: "Download with the free camera", file: "downloads/SteelDiver_60FPS_FreeCamera_A_GLISSER.zip", name: "SteelDiver_60FPS_FreeCamera_A_GLISSER.zip", bytes: 20597, sha256: "a936da03927826d29f9c94a782ca9af74df4473c3c58cfcaa065de4face354c1" },
     files: {
       file: "downloads/SteelDiver_60FPS_A_GLISSER.zip",
       name: "SteelDiver_60FPS_A_GLISSER.zip",
@@ -57,24 +57,24 @@ window.SD_MODS = [
   },
   {
     id: "freecam",
-    version: "1.0.1",
-    date: "2026-12-01",
+    version: "1.1.0",
+    date: "2026-12-02",
     cover: "assets/img/art/cover-freecam.webp",
     cover600: "assets/img/art/cover-freecam-600.webp",
     crew: "crew-23",
     medal: "none",
-    title: "Spectator free camera",
-    tagline: "Fly around while you spectate.",
-    summary: "Sunk in an online match? You can keep watching, and now you can look anywhere. While you spectate, press L and R together to take the camera and fly around the whole match, then press L and R again to hand it back. A small panel on the bottom screen lists the controls, and you see the surface or the underwater world depending on where the camera is, not where the sub is. It does not change the frame rate: for 60 fps take the 60 FPS mod, or both in one zip.",
-    crewSays: "Dead is not the end. Now I get the best seat in the house.",
+    title: "Free camera",
+    tagline: "Fly around, anywhere. Hold L+R, let go.",
+    summary: "Hold L and R together, then let go of either one, to take the camera and fly anywhere: in a mission, an online match, while you spectate, even a menu with a 3D scene. Do the same again to hand it back. A small panel on the bottom screen lists the controls, and you see the surface or the underwater world depending on where the camera is, not where the sub is. It does not change the frame rate: for 60 fps take the 60 FPS mod, or both in one zip.",
+    crewSays: "Dead is not the end. Now I get the best seat in the house -- or I just take it whenever I want.",
     steps: [
       { title: "Close Azahar.", text: "The mod loads when the game boots, so the emulator has to be closed first." },
       { title: "Drag the zip's contents into your pack folder.", text: "That's the folder with LANCER.bat or LANCER.command in it. If it asks to merge folders, say yes. Nothing gets replaced. Open the zip first and drag what's inside, not the zip's folder." },
-      { title: "Launch the game like always.", text: "Join an online match. Once you are sunk and spectating, press L and R together to take the camera." }
+      { title: "Launch the game like always.", text: "Hold L and R together, then let go of either one, to take the camera. Works in a mission, an online match, or while spectating -- not gated to any one mode anymore." }
     ],
     limits: [
-      "It only works while you spectate an online match. In missions and menus, L and R do nothing.",
-      "Version 1.0.0 never switched on in a real spectated match (it was waiting for the wrong signal). 1.0.1 reads the game's own \"you are out\" flag, checked against a live online match. The camera itself was only flown in solo missions with a test build, so tell me how it goes.",
+      "1.1.0 drops the spectate-only gate entirely: the camera now works wherever a world is loaded, not just while you're spectating. The toggle itself also moved: it fires when you release the L+R hold, not when you press it, so it never doubles as some other combo the game reads.",
+      "Version 1.0.0 never switched on in a real spectated match (it was waiting for the wrong signal); 1.0.1 fixed that but kept the spectate-only restriction, which 1.1.0 removes.",
       "The game still decides what to draw for its own camera, so far away objects can be missing, and the sea follows the sub rather than the free camera.",
       "It does not change the frame rate. Install only one of the three zips (60 FPS, free camera, both): they share one patch file."
     ],
@@ -85,17 +85,17 @@ window.SD_MODS = [
       { key: "macOS", value: "Not run on a real Mac", state: "no-test" },
       { key: "Renderer", value: "Vulkan", state: "ok" },
       { key: "Renderer", value: "OpenGL", state: "no-test" },
-      { key: "Spectating", value: "Spectate flag checked live, camera flown in solo missions", state: "partial" }
+      { key: "Scope", value: "Works anywhere a world is loaded; not yet tried live in an online match", state: "partial" }
     ],
-    both: { label: "Download with 60 FPS", file: "downloads/SteelDiver_60FPS_FreeCamera_A_GLISSER.zip", name: "SteelDiver_60FPS_FreeCamera_A_GLISSER.zip", bytes: 20917, sha256: "6ed20457dc8c999e1cd2530019f6960ce21c0f75d46f2aa489d65000f33eb339" },
+    both: { label: "Download with 60 FPS", file: "downloads/SteelDiver_60FPS_FreeCamera_A_GLISSER.zip", name: "SteelDiver_60FPS_FreeCamera_A_GLISSER.zip", bytes: 20597, sha256: "a936da03927826d29f9c94a782ca9af74df4473c3c58cfcaa065de4face354c1" },
     files: {
       file: "downloads/SteelDiver_FreeCamera_A_GLISSER.zip",
       name: "SteelDiver_FreeCamera_A_GLISSER.zip",
-      bytes: 19748,
-      sha256: "1ae2f9be62c304b305e8375847aeb462f0902540c3faaaa17ae04655232610e8"
+      bytes: 19422,
+      sha256: "a718642eb2548e862a09af158cba9e2a92dedaf9faf3f7517debf0f5ad47bd9f"
     },
     faq: [
-      { q: "How do I use it?", a: "While you spectate an online match, press L and R together to take the camera, and again to give it back. Circle pad moves (forward, back, sideways), D-pad turns and looks up or down, A and B go up and down, hold X to go 4x faster and Y to go slower. The game ignores your buttons while it is on, and a panel on the bottom screen reminds you of the controls." },
+      { q: "How do I use it?", a: "Hold L and R together, then let go of either one, to take the camera; do the same again to give it back. Circle pad moves (forward, back, sideways), D-pad turns and looks up or down, A and B go up and down, hold X to go 4x faster and Y to go slower. The game ignores your buttons while it is on, and a panel on the bottom screen reminds you of the controls." },
       { q: "Can I use it with the 60 FPS mod?", a: "Yes, but not by installing both zips: they use the same patch file and the second would replace the first. Use the Download with 60 FPS button instead, it has both in one zip." },
       { q: "Got Azahar installed instead of the portable pack?", a: "Copy the zip's emulator/user/load folder into Azahar's data folder, so you end up with load/mods/00040000000D7E00/exefs/code.ips in there. On Windows that's %APPDATA%\\Azahar. On a Mac it's ~/Library/Application Support/Azahar." },
       { q: "Which game version do I need?", a: "The 5.5.0 update, same as in the pack. On another version or region the patch would hit the wrong code, so don't install it. The original code it expects has SHA-256 0BE9B7D2B192DFDEFC29BF6D032DD8E12A45650215B908656F116B9ACFA59F39." },
