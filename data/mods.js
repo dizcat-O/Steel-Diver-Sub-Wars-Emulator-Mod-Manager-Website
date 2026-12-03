@@ -8,6 +8,59 @@
  */
 window.SD_MODS = [
   {
+    id: "christmas",
+    badge: "New",
+    version: "1.0.0",
+    date: "2026-12-03",
+    cover: "assets/img/art/cover-christmas.webp",
+    cover600: "assets/img/art/cover-christmas-600.webp",
+    crew: "crew-23",
+    medal: "none",
+    title: "Christmas",
+    tagline: "Snow on the cliffs, carols on the bridge.",
+    summary: "The whole game dressed up for December. Red and green menus and instruments, a gold and red control room on the main menu, a Santa hat on the logo, snowy mountains under a pink winter dusk, icy teal water with snow falling underneath, a Christmas paint box in the garage, and the music replaced by new arrangements of public-domain carols. It changes pictures, fog, light and music, not the game code or your save.",
+    crewSays: "I hung lights over the periscope. The captain says they are tactical.",
+    steps: [
+      { title: "Close Azahar.", text: "The mod loads when the game boots, so the emulator has to be closed first." },
+      { title: "Drag the zip's contents into your pack folder.", text: "That's the folder with LANCER.bat or LANCER.command in it. If it asks to merge folders or replace files, say yes. Open the zip first and drag what's inside, not the zip's folder." },
+      { title: "Launch the game like always.", text: "Nothing to tick: the zip switches custom textures on. If the title logo is red and wears a Santa hat, it worked." }
+    ],
+    limits: [
+      "Install it after the HD textures mod: it replaces about a hundred of the HD pictures. If you drag the HD textures in again later, drag this zip in again after them.",
+      "Don't resume an old savestate: it keeps the old fog and light. Make a new one with the mod on.",
+      "The zip brings two small per-game config files, for the 3DS HOME Menu and for the game, to switch custom textures on. If you had set your own per-game settings for those two, they are replaced.",
+      "Only the menus, the garage and missions 1 and 2 have been looked at. Some pictures in missions 3 and up and on multiplayer maps may still be the originals.",
+      "The music was checked with decoders, not listened to by ear. If a track sounds wrong, tell me.",
+      "Not tested in an online match, on OpenGL, on a real Mac or on a real console.",
+      "The zip contains modified copies of the game's pictures and scene files. You need your own copy of the game."
+    ],
+    checks: [
+      { key: "Emulator", value: "Azahar 2127.0.1", state: "ok" },
+      { key: "Game", value: "Update 5.5.0 installed", state: "required" },
+      { key: "Windows", value: "Windows", state: "ok" },
+      { key: "macOS", value: "Not run on a real Mac", state: "no-test" },
+      { key: "Renderer", value: "Vulkan", state: "ok" },
+      { key: "Renderer", value: "OpenGL", state: "no-test" },
+      { key: "Launch", value: "From the European 3DS HOME Menu and from Azahar's game list", state: "ok" },
+      { key: "Missions", value: "Menus, garage, missions 1 and 2", state: "partial" },
+      { key: "Music", value: "Loads in game; never judged by ear", state: "partial" },
+      { key: "Online", value: "Not tested in a real match", state: "no-test" }
+    ],
+    files: {
+      file: "https://github.com/dizcat-O/Steel-Diver-Sub-Wars-Emulator-Mod-Manager-Website/releases/download/mods-v1/SteelDiver_Christmas_A_GLISSER.zip",
+      name: "SteelDiver_Christmas_A_GLISSER.zip",
+      bytes: 120879857,
+      sha256: "0fc3899486c5eea431773d9c7be0ec32ad3c6abe14ebd2fd70d2e307dd4a0871"
+    },
+    faq: [
+      { q: "How do I turn it off?", a: "Close Azahar and double-click NOEL_OFF.bat (NOEL_OFF.command on a Mac) in your pack folder. It deletes only what this mod added. If you use the HD textures, drag their zip in again afterwards." },
+      { q: "Does it work with the other mods?", a: "It shares no files with the 60 FPS, free camera or Lancia Marica mods, so they sit side by side. With the HD textures, install those first and this one after." },
+      { q: "Music is festive but the pictures are not", a: "Check that you said yes to merging and replacing, so both folders under emulator/user/load/textures arrived, and start the game from the title screen, not from a savestate. The pictures load from the European HOME Menu (the one in the pack) or when you start the game from Azahar's list." },
+      { q: "Got Azahar installed instead of the portable pack?", a: "Copy the config and load folders from the zip's emulator/user folder into Azahar's data folder. On Windows that's %APPDATA%\\Azahar. On a Mac it's ~/Library/Application Support/Azahar." },
+      { q: "Which game version do I need?", a: "The 5.5.0 update, same as in the pack. The files are made from that version's files, so another version or region may not match." }
+    ]
+  },
+  {
     id: "60fps",
     version: "1.0.3",
     date: "2026-12-01",
