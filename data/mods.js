@@ -95,7 +95,7 @@ window.SD_MODS = [
       { key: "Online", value: "Online match: one tested at 60 fps", state: "ok" },
       { key: "3D", value: "3D mode: not supported, keep Azahar 3D Off", state: "no" }
     ],
-    both: { label: "Download with the free camera", file: "downloads/SteelDiver_60FPS_FreeCamera_A_GLISSER.zip", name: "SteelDiver_60FPS_FreeCamera_A_GLISSER.zip", bytes: 20597, sha256: "a936da03927826d29f9c94a782ca9af74df4473c3c58cfcaa065de4face354c1" },
+    both: { label: "Download with the free camera", file: "downloads/SteelDiver_60FPS_FreeCamera_A_GLISSER.zip", name: "SteelDiver_60FPS_FreeCamera_A_GLISSER.zip", bytes: 20832, sha256: "6319ed919f42665f3254d76a9a85aed68329042313d56213170fe87987cbf6f4" },
     files: {
       file: "downloads/SteelDiver_60FPS_A_GLISSER.zip",
       name: "SteelDiver_60FPS_A_GLISSER.zip",
@@ -111,8 +111,8 @@ window.SD_MODS = [
   },
   {
     id: "freecam",
-    version: "1.1.0",
-    date: "2026-12-02",
+    version: "1.2.0",
+    date: "2026-12-04",
     cover: "assets/img/art/cover-freecam.webp",
     cover600: "assets/img/art/cover-freecam-600.webp",
     crew: "crew-23",
@@ -127,9 +127,10 @@ window.SD_MODS = [
       { title: "Launch the game like always.", text: "Hold L and R together, then let go of either one, to take the camera. Works in a mission, an online match, or while spectating -- not gated to any one mode anymore." }
     ],
     limits: [
+      "1.2.0 fixes players, ships and scenery vanishing at some camera angles: the game was still choosing what to draw from the direction of its own camera. Checked in solo missions 1 and 2, not yet in a real multiplayer match. If you have an older version, drag the new zip in again.",
       "1.1.0 drops the spectate-only gate entirely: the camera now works wherever a world is loaded, not just while you're spectating. The toggle itself also moved: it fires when you release the L+R hold, not when you press it, so it never doubles as some other combo the game reads.",
       "Version 1.0.0 never switched on in a real spectated match (it was waiting for the wrong signal); 1.0.1 fixed that but kept the spectate-only restriction, which 1.1.0 removes.",
-      "The game still decides what to draw for its own camera, so far away objects can be missing, and the sea follows the sub rather than the free camera.",
+      "The game draws nothing past its own view distance. With the camera above water, a submarine deep under the surface is not drawn (the game's rule): take the camera under water. The sea follows the sub rather than the free camera.",
       "It does not change the frame rate. Install only one of the three zips (60 FPS, free camera, both): they share one patch file."
     ],
     checks: [
@@ -141,12 +142,12 @@ window.SD_MODS = [
       { key: "Renderer", value: "OpenGL", state: "no-test" },
       { key: "Scope", value: "Works anywhere a world is loaded; not yet tried live in an online match", state: "partial" }
     ],
-    both: { label: "Download with 60 FPS", file: "downloads/SteelDiver_60FPS_FreeCamera_A_GLISSER.zip", name: "SteelDiver_60FPS_FreeCamera_A_GLISSER.zip", bytes: 20597, sha256: "a936da03927826d29f9c94a782ca9af74df4473c3c58cfcaa065de4face354c1" },
+    both: { label: "Download with 60 FPS", file: "downloads/SteelDiver_60FPS_FreeCamera_A_GLISSER.zip", name: "SteelDiver_60FPS_FreeCamera_A_GLISSER.zip", bytes: 20832, sha256: "6319ed919f42665f3254d76a9a85aed68329042313d56213170fe87987cbf6f4" },
     files: {
       file: "downloads/SteelDiver_FreeCamera_A_GLISSER.zip",
       name: "SteelDiver_FreeCamera_A_GLISSER.zip",
-      bytes: 19422,
-      sha256: "a718642eb2548e862a09af158cba9e2a92dedaf9faf3f7517debf0f5ad47bd9f"
+      bytes: 19850,
+      sha256: "3556f795737cc49b9c4624347d4d38561308389e6814e8b937fa568f29d276d9"
     },
     faq: [
       { q: "How do I use it?", a: "Hold L and R together, then let go of either one, to take the camera; do the same again to give it back. Circle pad moves (forward, back, sideways), D-pad turns and looks up or down, A and B go up and down, hold X to go 4x faster and Y to go slower. The game ignores your buttons while it is on, and a panel on the bottom screen reminds you of the controls." },
