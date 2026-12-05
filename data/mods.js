@@ -8,6 +8,64 @@
  */
 window.SD_MODS = [
   {
+    id: "remaster",
+    badge: "New",
+    version: "1.0.0",
+    date: "2026-12-05",
+    cover: "assets/img/art/cover-remaster.webp",
+    cover600: "assets/img/art/cover-remaster-600.webp",
+    crew: "crew-23",
+    medal: "none",
+    title: "Remaster",
+    tagline: "New skies, new light, any time of day.",
+    summary: "A graphics overhaul: new skies with cumulus, sunset, starry night, storm and overcast moods and a sharper moon, lighting reworked for each of them, finer water, fog that melts the far mountains into the horizon, and rock, ground, vegetation and water textures redone with real surface scans. It also adds a time of day changer: press SELECT in a mission, pick Day, Sunset, Night, Storm or Overcast, and the scene changes at once. The 60 FPS and free camera mods are included.",
+    crewSays: "Midnight at lunchtime. I only had to press one button.",
+    steps: [
+      { title: "Close Azahar.", text: "The mod loads when the game boots, so the emulator has to be closed first." },
+      { title: "Drag the zip's contents into your pack folder.", text: "That's the folder with LANCER.bat or LANCER.command in it. If it asks to merge folders or replace files, say yes. Open the zip first and drag what's inside, not the zip's folder." },
+      { title: "Launch the game and press SELECT in a mission.", text: "A Time of day panel opens on the bottom screen. D-pad left and right change the time, SELECT closes it. START still pauses. If SELECT pauses the game instead, the mod is not loaded." }
+    ],
+    limits: [
+      "The scenery change is mostly above the water. Below the surface, a mission at its own time looks close to the original.",
+      "It includes the 60 FPS and free camera patch, because the game can only load one code patch. If you drag the 60 FPS or free camera zip in afterwards, it replaces that file and the time changer is gone.",
+      "60 FPS asks more of your PC than the original 30. The new scenery alone cost 4 to 9 % of top speed on an RX 7600 at 6x resolution; not measured on a weak PC.",
+      "The chosen time stays from one mission to the next until you close the game. It is visual only: timer, physics and save are unchanged and nothing is sent to other players.",
+      "Seen once in testing: right after switching to Sunset the sub showed below the surface. It did not happen again in later runs. Tell me if you see it.",
+      "For this game and the 3DS HOME Menu it turns custom textures on and the texture filter (xBRZ and others) off: under Vulkan a filter turns custom textures into garbage. Your own per-game settings for those two are replaced.",
+      "Don't resume an old savestate: it keeps the old fog, light and code.",
+      "Not with the Christmas mod: remove it first, both change the same skies, textures and fog.",
+      "3D mode is not supported: keep Azahar's 3D on Off.",
+      "Only missions 1 and 2 have been looked at. Missions 3 and up and multiplayer maps have not been seen.",
+      "The zip contains modified copies of the game's models and scene files. You need your own copy of the game."
+    ],
+    checks: [
+      { key: "Emulator", value: "Azahar 2127.0.1", state: "ok" },
+      { key: "Game", value: "European version with update 5.5.0", state: "required" },
+      { key: "Windows", value: "Windows", state: "ok" },
+      { key: "macOS", value: "Not run on a real Mac", state: "no-test" },
+      { key: "Renderer", value: "Vulkan", state: "ok" },
+      { key: "Renderer", value: "OpenGL", state: "no-test" },
+      { key: "Launch", value: "From the European 3DS HOME Menu and directly", state: "ok" },
+      { key: "Missions", value: "Missions 1 and 2", state: "partial" },
+      { key: "Buttons", value: "SELECT tested with simulated presses, not yet with a real controller", state: "partial" },
+      { key: "Online", value: "Not tested in a real match", state: "no-test" },
+      { key: "3D", value: "3D mode: not supported, keep Azahar 3D Off", state: "no" }
+    ],
+    files: {
+      file: "https://github.com/dizcat-O/Steel-Diver-Sub-Wars-Emulator-Mod-Manager-Website/releases/download/mods-v1/SteelDiver_Remaster_A_GLISSER.zip",
+      name: "SteelDiver_Remaster_A_GLISSER.zip",
+      bytes: 75289588,
+      sha256: "39cff0075e3cc170835885e85db77715e26c1c773fb6f591ff31d7f083d7c9dc"
+    },
+    faq: [
+      { q: "How do I turn it off?", a: "Close Azahar and double-click REMASTER_OFF.bat (REMASTER_OFF.command on a Mac) in your pack folder. It removes what this mod added and puts the 60 FPS and free camera patch back. If you had neither before, then delete emulator/user/load/mods/00040000000D7E00/exefs/code.ips. If you use the HD textures, drag their zip in again afterwards." },
+      { q: "SELECT pauses the game instead of opening the panel", a: "The mod is not loaded. Close Azahar, drag the zip's contents into the folder of the pack you actually launch, say yes to replacing, and start from the title screen, not from a savestate." },
+      { q: "Does it work with the other mods?", a: "Lancia Marica sits side by side. With the HD textures, install those first and this one after: it replaces a few of their pictures. 60 FPS and free camera are already inside, so don't install their zips on top. Not with the Christmas mod." },
+      { q: "Got Azahar installed instead of the portable pack?", a: "Copy the config and load folders from the zip's emulator/user folder into Azahar's data folder. On Windows that's %APPDATA%\\Azahar. On a Mac it's ~/Library/Application Support/Azahar. The REMASTER_OFF scripts only work in the portable pack." },
+      { q: "Which game version do I need?", a: "The European game with the 5.5.0 update, same as in the pack. The mod patches the game's code, so on another version or region it would hit the wrong code: don't install it. The original code it expects has SHA-256 0BE9B7D2B192DFDEFC29BF6D032DD8E12A45650215B908656F116B9ACFA59F39." }
+    ]
+  },
+  {
     id: "christmas",
     badge: "New",
     version: "1.1.0",
