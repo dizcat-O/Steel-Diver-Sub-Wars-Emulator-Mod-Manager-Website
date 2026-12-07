@@ -8,6 +8,55 @@
  */
 window.SD_MODS = [
   {
+    id: "dlcfix",
+    badge: "New",
+    version: "1.0.0",
+    date: "2026-12-07",
+    cover: "assets/img/art/cover-dlcfix.webp",
+    cover600: "assets/img/art/cover-dlcfix-600.webp",
+    crew: "crew-23",
+    medal: "none",
+    title: "DLC submarine fix",
+    tagline: "Your DLC subs stop crashing at launch.",
+    summary: "With 14 of the 15 DLC submarines (Giant Z-Class, Type XXI, Victor III and the others) the game crashes the moment a mission or a match starts. The DLC in the packs was put together with its contents in alphabetical order (0, 1, 10, 11 ... 2, 20) instead of number order, so the game asks for your submarine's bow and gets another file. This fix puts the DLC's index back in order. It replaces one 7 KB file: no game code, model or texture changes, and your save is not touched.",
+    crewSays: "It was never the propellers. Somebody filed number 2 after number 19.",
+    steps: [
+      { title: "Close Azahar.", text: "The emulator has to be closed while the file is replaced." },
+      { title: "Drag the zip's contents into your pack folder.", text: "That's the folder with Launch.bat or LANCER.bat in it. If it asks to merge folders and replace a file, say yes. Open the zip first and drag what's inside, not the zip's folder. On a Mac or Android, don't drag folders in: replace just the one file, see the questions below." },
+      { title: "Launch the game like always.", text: "Pick a DLC submarine and start a mission." }
+    ],
+    limits: [
+      "Only for a DLC that crashes. If you installed your own DLC and its submarines work, don't install this: it would break them.",
+      "Launched in solo mission 1 with six DLC submarines: Giant Z-Class, Blue-Marine, Soryu, Type XXI, Nautilus and S-Class. The other nine point at the right file according to an automatic check, but were not launched.",
+      "Not tested in a multiplayer match, on a real Mac or on Android.",
+      "Don't resume a savestate made around the crash. Start from the title screen.",
+      "The zip contains the DLC's index file (title metadata, 7 KB), fixed and original. No models, textures or sounds. You need your own copy of the game."
+    ],
+    checks: [
+      { key: "Emulator", value: "Azahar 2127.0.1", state: "ok" },
+      { key: "DLC", value: "The DLC from the Windows, Mac and Android packs on this site", state: "required" },
+      { key: "Windows", value: "Windows", state: "ok" },
+      { key: "macOS", value: "Not run on a real Mac", state: "no-test" },
+      { key: "Android", value: "Not run on a phone", state: "no-test" },
+      { key: "Submarines", value: "6 of 15 launched, all 15 checked in the files", state: "partial" },
+      { key: "Online", value: "Not tested in a real match", state: "no-test" }
+    ],
+    files: {
+      file: "downloads/SteelDiver_DLC_Fix_A_GLISSER.zip",
+      name: "SteelDiver_DLC_Fix_A_GLISSER.zip",
+      bytes: 10922,
+      sha256: "585ba30e3c991a3c0da8eab1dc3d26b49e7b2610c898ea09ac21924c693467e3"
+    },
+    faq: [
+      { q: "How do I know this is my problem?", a: "The game crashes just as a mission or match starts when you use a DLC submarine, while the Type VII U-boat and the normal submarines work." },
+      { q: "On a Mac", a: "Don't drag the emulator folder onto your pack: Finder's Replace would wipe your folder. Open your pack's emulator/user/sdmc/Nintendo 3DS folder, go down through the two folders of zeros to title/0004008c/000d7e00/content, and replace only 00000000.tmd with the one from the zip." },
+      { q: "On Android", a: "In the data folder you picked in the Azahar app, open sdmc/Nintendo 3DS, go down through the two folders of zeros to title/0004008c/000d7e00/content, and replace 00000000.tmd with the one from the zip. Not tested on a phone." },
+      { q: "Got Azahar installed instead of the portable pack?", a: "Only if your DLC is the one from these packs. Back up your own 00000000.tmd first, then replace it in %APPDATA%\\Azahar\\sdmc\\Nintendo 3DS (two folders of zeros) title\\0004008c\\000d7e00\\content. On a Mac the data folder is ~/Library/Application Support/Azahar." },
+      { q: "Does it work with the other mods?", a: "Yes. It shares no file with them, so install them in any order." },
+      { q: "How do I turn it off?", a: "Close Azahar and copy tools/dlcfix/original/00000000.tmd from your pack folder back over emulator/user/sdmc/Nintendo 3DS/(zeros)/(zeros)/title/0004008c/000d7e00/content/00000000.tmd. The crash comes back with it." }
+    ]
+  },
+  {
     id: "remaster",
     badge: "New",
     version: "1.0.0",
