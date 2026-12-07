@@ -6,6 +6,15 @@
  *   crew    portrait file in assets/img/crew/ (without .webp), shown in the speech bubble
  *   checks  state: "ok" | "partial" | "no" | "required" | "no-test"
  */
+/* Mac: "Replace" on a folder in Finder erases the folder already there, so Mac players copy with Terminal's ditto,
+ * which only adds and updates files. */
+var MAC_STEP = " On a Mac, don't drag them in: Finder's Replace erases your own folder. Open \"Installing on a Mac\" below.";
+var MAC_DATA = " On a Mac, don't use Finder for this either: in Terminal type ditto and a space, drag in the zip's emulator/user folder, then type ~/Library/Application\\ Support/Azahar after it (keep a space between the two) and press Return.";
+var MAC_FAQ = {
+  q: "Installing on a Mac",
+  a: "Don't drag the folders in with Finder. If it offers to Replace a folder and you accept, yours is erased, game and saves with it. Copy with Terminal instead, it only adds and updates files.\n1. Close Azahar.\n2. Unzip the download with a double click (Safari may have done it already).\n3. Open Terminal, type ditto and a space.\n4. Drag the unzipped folder into the Terminal window.\n5. Drag your pack folder in after it, the one with Launch.command (LANCER.command in older packs). Keep a space between the two.\n6. Press Return."
+};
+
 window.SD_MODS = [
   {
     id: "dlcfix",
@@ -22,7 +31,7 @@ window.SD_MODS = [
     crewSays: "It was never the propellers. Somebody filed number 2 after number 19.",
     steps: [
       { title: "Close Azahar.", text: "The emulator has to be closed while the file is replaced." },
-      { title: "Drag the zip's contents into your pack folder.", text: "That's the folder with Launch.bat or LANCER.bat in it. If it asks to merge folders and replace a file, say yes. Open the zip first and drag what's inside, not the zip's folder. On a Mac or Android, don't drag folders in: replace just the one file, see the questions below." },
+      { title: "Put the zip's contents in your pack folder.", text: "On Windows, drag them into the folder with Launch.bat in it (LANCER.bat in older packs). If it asks to merge folders and replace a file, say yes. Open the zip first and drag what's inside, not the zip's folder. On a Mac or Android, don't drag folders in: replace just the one file, see the questions below." },
       { title: "Launch the game like always.", text: "Pick a DLC submarine and start a mission." }
     ],
     limits: [
@@ -71,12 +80,12 @@ window.SD_MODS = [
     crewSays: "Midnight at lunchtime. I only had to press one button.",
     steps: [
       { title: "Close Azahar.", text: "The mod loads when the game boots, so the emulator has to be closed first." },
-      { title: "Drag the zip's contents into your pack folder.", text: "That's the folder with LANCER.bat or LANCER.command in it. If it asks to merge folders or replace files, say yes. Open the zip first and drag what's inside, not the zip's folder." },
+      { title: "Put the zip's contents in your pack folder.", text: "On Windows, drag them into the folder with Launch.bat in it (LANCER.bat in older packs). If it asks to merge folders or replace files, say yes. Open the zip first and drag what's inside, not the zip's folder." + MAC_STEP },
       { title: "Launch the game and press SELECT in a mission.", text: "A Time of day panel opens on the bottom screen. D-pad left and right change the time, SELECT closes it. START still pauses. If SELECT pauses the game instead, the mod is not loaded." }
     ],
     limits: [
       "The scenery change is mostly above the water. Below the surface, a mission at its own time looks close to the original.",
-      "It includes the 60 FPS and free camera patch, because the game can only load one code patch. If you drag the 60 FPS or free camera zip in afterwards, it replaces that file and the time changer is gone.",
+      "It includes the 60 FPS and free camera patch, because the game can only load one code patch. If you install the 60 FPS or free camera zip afterwards, it replaces that file and the time changer is gone.",
       "60 FPS asks more of your PC than the original 30. The new scenery alone cost 4 to 9 % of top speed on an RX 7600 at 6x resolution; not measured on a weak PC.",
       "The chosen time stays from one mission to the next until you close the game. It is visual only: timer, physics and save are unchanged and nothing is sent to other players.",
       "Seen once in testing: right after switching to Sunset the sub showed below the surface. It did not happen again in later runs. Tell me if you see it.",
@@ -107,10 +116,11 @@ window.SD_MODS = [
       sha256: "39cff0075e3cc170835885e85db77715e26c1c773fb6f591ff31d7f083d7c9dc"
     },
     faq: [
-      { q: "How do I turn it off?", a: "Close Azahar and double-click REMASTER_OFF.bat (REMASTER_OFF.command on a Mac) in your pack folder. It removes what this mod added and puts the 60 FPS and free camera patch back. If you had neither before, then delete emulator/user/load/mods/00040000000D7E00/exefs/code.ips. If you use the HD textures, drag their zip in again afterwards." },
-      { q: "SELECT pauses the game instead of opening the panel", a: "The mod is not loaded. Close Azahar, drag the zip's contents into the folder of the pack you actually launch, say yes to replacing, and start from the title screen, not from a savestate." },
+      MAC_FAQ,
+      { q: "How do I turn it off?", a: "Close Azahar and double-click REMASTER_OFF.bat (REMASTER_OFF.command on a Mac) in your pack folder. It removes what this mod added and puts the 60 FPS and free camera patch back. If you had neither before, then delete emulator/user/load/mods/00040000000D7E00/exefs/code.ips. If you use the HD textures, install their zip again afterwards." },
+      { q: "SELECT pauses the game instead of opening the panel", a: "The mod is not loaded. Close Azahar, put the zip's contents in the folder of the pack you actually launch, as in step 2 (on a Mac, see \"Installing on a Mac\"), and start from the title screen, not from a savestate." },
       { q: "Does it work with the other mods?", a: "Lancia Marica sits side by side. With the HD textures, install those first and this one after: it replaces a few of their pictures. 60 FPS and free camera are already inside, so don't install their zips on top. Not with the Christmas mod." },
-      { q: "Got Azahar installed instead of the portable pack?", a: "Copy the config and load folders from the zip's emulator/user folder into Azahar's data folder. On Windows that's %APPDATA%\\Azahar. On a Mac it's ~/Library/Application Support/Azahar. The REMASTER_OFF scripts only work in the portable pack." },
+      { q: "Got Azahar installed instead of the portable pack?", a: "Copy the config and load folders from the zip's emulator/user folder into Azahar's data folder. On Windows that's %APPDATA%\\Azahar. On a Mac it's ~/Library/Application Support/Azahar. The REMASTER_OFF scripts only work in the portable pack." + MAC_DATA },
       { q: "Which game version do I need?", a: "The European game with the 5.5.0 update, same as in the pack. The mod patches the game's code, so on another version or region it would hit the wrong code: don't install it. The original code it expects has SHA-256 0BE9B7D2B192DFDEFC29BF6D032DD8E12A45650215B908656F116B9ACFA59F39." }
     ]
   },
@@ -129,11 +139,11 @@ window.SD_MODS = [
     crewSays: "I hung lights over the periscope. The captain says they are tactical.",
     steps: [
       { title: "Close Azahar.", text: "The mod loads when the game boots, so the emulator has to be closed first." },
-      { title: "Drag the zip's contents into your pack folder.", text: "That's the folder with LANCER.bat or LANCER.command in it. If it asks to merge folders or replace files, say yes. Open the zip first and drag what's inside, not the zip's folder." },
+      { title: "Put the zip's contents in your pack folder.", text: "On Windows, drag them into the folder with Launch.bat in it (LANCER.bat in older packs). If it asks to merge folders or replace files, say yes. Open the zip first and drag what's inside, not the zip's folder." + MAC_STEP },
       { title: "Launch the game like always.", text: "Nothing to tick: the zip switches custom textures on. If the title logo is red and wears a Santa hat, it worked." }
     ],
     limits: [
-      "Install it after the HD textures mod: it replaces about a hundred of the HD pictures. If you drag the HD textures in again later, drag this zip in again after them.",
+      "Install it after the HD textures mod: it replaces about a hundred of the HD pictures. If you install the HD textures again later, install this zip again after them.",
       "Don't resume an old savestate: it keeps the old fog and light. Make a new one with the mod on.",
       "The zip brings two small per-game config files, for the 3DS HOME Menu and for the game, to switch custom textures on. If you had set your own per-game settings for those two, they are replaced.",
       "Only the menus, the garage and missions 1 and 2 have been looked at. Some pictures in missions 3 and up and on multiplayer maps may still be the originals.",
@@ -160,11 +170,12 @@ window.SD_MODS = [
       sha256: "9b0357c688fb83cafafe355380ad8179f9fdc04d4a4b4b53456acfcb56760e5f"
     },
     faq: [
-      { q: "How do I turn it off?", a: "Close Azahar and double-click NOEL_OFF.bat (NOEL_OFF.command on a Mac) in your pack folder. It deletes only what this mod added. If you use the HD textures, drag their zip in again afterwards." },
+      MAC_FAQ,
+      { q: "How do I turn it off?", a: "Close Azahar and double-click NOEL_OFF.bat (NOEL_OFF.command on a Mac) in your pack folder. It deletes only what this mod added. If you use the HD textures, install their zip again afterwards." },
       { q: "Where does the music come from?", a: "Recordings by United States Air Force bands, published as US government works in the public domain and taken from Wikimedia Commons. CREDITS_MUSIQUE.txt in the zip lists each one with a link. The US armed forces do not endorse this mod." },
       { q: "Does it work with the other mods?", a: "It shares no files with the 60 FPS, free camera or Lancia Marica mods, so they sit side by side. With the HD textures, install those first and this one after." },
-      { q: "Music is festive but the pictures are not", a: "Check that you said yes to merging and replacing, so both folders under emulator/user/load/textures arrived, and start the game from the title screen, not from a savestate. The pictures load from the European HOME Menu (the one in the pack) or when you start the game from Azahar's list." },
-      { q: "Got Azahar installed instead of the portable pack?", a: "Copy the config and load folders from the zip's emulator/user folder into Azahar's data folder. On Windows that's %APPDATA%\\Azahar. On a Mac it's ~/Library/Application Support/Azahar." },
+      { q: "Music is festive but the pictures are not", a: "Check that you said yes to merging and replacing (on a Mac, that you used Terminal as in \"Installing on a Mac\"), so both folders under emulator/user/load/textures arrived, and start the game from the title screen, not from a savestate. The pictures load from the European HOME Menu (the one in the pack) or when you start the game from Azahar's list." },
+      { q: "Got Azahar installed instead of the portable pack?", a: "Copy the config and load folders from the zip's emulator/user folder into Azahar's data folder. On Windows that's %APPDATA%\\Azahar. On a Mac it's ~/Library/Application Support/Azahar." + MAC_DATA },
       { q: "Which game version do I need?", a: "The 5.5.0 update, same as in the pack. The files are made from that version's files, so another version or region may not match." }
     ]
   },
@@ -182,7 +193,7 @@ window.SD_MODS = [
     crewSays: "Nothing speeds up, promise. I checked the clock: one second per second.",
     steps: [
       { title: "Close Azahar.", text: "The mod loads when the game boots, so the emulator has to be closed first." },
-      { title: "Drag the zip's contents into your pack folder.", text: "That's the folder with LANCER.bat or LANCER.command in it. If it asks to merge folders, say yes. Nothing gets replaced. Open the zip first and drag what's inside, not the zip's folder." },
+      { title: "Put the zip's contents in your pack folder.", text: "On Windows, drag them into the folder with Launch.bat in it (LANCER.bat in older packs). If it asks to merge folders, say yes. Nothing gets replaced. Open the zip first and drag what's inside, not the zip's folder." + MAC_STEP },
       { title: "Launch the game like always.", text: "Azahar's status bar should say around 60 FPS." }
     ],
     limits: [
@@ -210,7 +221,8 @@ window.SD_MODS = [
       sha256: "2f2587525eced71e4c45b81bed865c11645517faf75de771b251c9504497ba7a"
     },
     faq: [
-      { q: "Got Azahar installed instead of the portable pack?", a: "Copy the zip's emulator/user/load folder into Azahar's data folder, so you end up with load/mods/00040000000D7E00/exefs/code.ips in there. On Windows that's %APPDATA%\\Azahar. On a Mac it's ~/Library/Application Support/Azahar." },
+      MAC_FAQ,
+      { q: "Got Azahar installed instead of the portable pack?", a: "Copy the zip's emulator/user/load folder into Azahar's data folder, so you end up with load/mods/00040000000D7E00/exefs/code.ips in there. On Windows that's %APPDATA%\\Azahar. On a Mac it's ~/Library/Application Support/Azahar." + MAC_DATA },
       { q: "Which game version do I need?", a: "The 5.5.0 update, same as in the pack. On another version or region the patch would hit the wrong code, so don't install it. The original code it expects has SHA-256 0BE9B7D2B192DFDEFC29BF6D032DD8E12A45650215B908656F116B9ACFA59F39." },
       { q: "My savestate looks unchanged", a: "A savestate made without the mod still carries the old code. Make a fresh one with the mod on." },
       { q: "How do I turn it off?", a: "Rename emulator/user/load/mods/00040000000D7E00/exefs/code.ips to code.ips.off, or delete the folder 00040000000D7E00. It takes effect next time the game starts." }
@@ -230,11 +242,11 @@ window.SD_MODS = [
     crewSays: "Dead is not the end. Now I get the best seat in the house -- or I just take it whenever I want.",
     steps: [
       { title: "Close Azahar.", text: "The mod loads when the game boots, so the emulator has to be closed first." },
-      { title: "Drag the zip's contents into your pack folder.", text: "That's the folder with LANCER.bat or LANCER.command in it. If it asks to merge folders, say yes. Nothing gets replaced. Open the zip first and drag what's inside, not the zip's folder." },
+      { title: "Put the zip's contents in your pack folder.", text: "On Windows, drag them into the folder with Launch.bat in it (LANCER.bat in older packs). If it asks to merge folders, say yes. Nothing gets replaced. Open the zip first and drag what's inside, not the zip's folder." + MAC_STEP },
       { title: "Launch the game like always.", text: "Hold L and R together, then let go of either one, to take the camera. Works in a mission, an online match, or while spectating -- not gated to any one mode anymore." }
     ],
     limits: [
-      "1.2.0 fixes players, ships and scenery vanishing at some camera angles: the game was still choosing what to draw from the direction of its own camera. Checked in solo missions 1 and 2, not yet in a real multiplayer match. If you have an older version, drag the new zip in again.",
+      "1.2.0 fixes players, ships and scenery vanishing at some camera angles: the game was still choosing what to draw from the direction of its own camera. Checked in solo missions 1 and 2, not yet in a real multiplayer match. If you have an older version, install the new zip over it.",
       "1.1.0 drops the spectate-only gate entirely: the camera now works wherever a world is loaded, not just while you're spectating. The toggle itself also moved: it fires when you release the L+R hold, not when you press it, so it never doubles as some other combo the game reads.",
       "Version 1.0.0 never switched on in a real spectated match (it was waiting for the wrong signal); 1.0.1 fixed that but kept the spectate-only restriction, which 1.1.0 removes.",
       "The game draws nothing past its own view distance. With the camera above water, a submarine deep under the surface is not drawn (the game's rule): take the camera under water. The sea follows the sub rather than the free camera.",
@@ -257,9 +269,10 @@ window.SD_MODS = [
       sha256: "3556f795737cc49b9c4624347d4d38561308389e6814e8b937fa568f29d276d9"
     },
     faq: [
+      MAC_FAQ,
       { q: "How do I use it?", a: "Hold L and R together, then let go of either one, to take the camera; do the same again to give it back. Circle pad moves (forward, back, sideways), D-pad turns and looks up or down, A and B go up and down, hold X to go 4x faster and Y to go slower. The game ignores your buttons while it is on, and a panel on the bottom screen reminds you of the controls." },
       { q: "Can I use it with the 60 FPS mod?", a: "Yes, but not by installing both zips: they use the same patch file and the second would replace the first. Use the Download with 60 FPS button instead, it has both in one zip." },
-      { q: "Got Azahar installed instead of the portable pack?", a: "Copy the zip's emulator/user/load folder into Azahar's data folder, so you end up with load/mods/00040000000D7E00/exefs/code.ips in there. On Windows that's %APPDATA%\\Azahar. On a Mac it's ~/Library/Application Support/Azahar." },
+      { q: "Got Azahar installed instead of the portable pack?", a: "Copy the zip's emulator/user/load folder into Azahar's data folder, so you end up with load/mods/00040000000D7E00/exefs/code.ips in there. On Windows that's %APPDATA%\\Azahar. On a Mac it's ~/Library/Application Support/Azahar." + MAC_DATA },
       { q: "Which game version do I need?", a: "The 5.5.0 update, same as in the pack. On another version or region the patch would hit the wrong code, so don't install it. The original code it expects has SHA-256 0BE9B7D2B192DFDEFC29BF6D032DD8E12A45650215B908656F116B9ACFA59F39." },
       { q: "How do I turn it off?", a: "Rename emulator/user/load/mods/00040000000D7E00/exefs/code.ips to code.ips.off, or delete the folder 00040000000D7E00. It takes effect next time the game starts." }
     ]
@@ -279,7 +292,7 @@ window.SD_MODS = [
     crewSays: "Parking is easy. Diving is the hard part.",
     steps: [
       { title: "Close Azahar.", text: "The mod loads when the game boots, so the emulator has to be closed first." },
-      { title: "Drag the zip's contents into your pack folder.", text: "That's the folder with LANCER.bat or LANCER.command in it. If it asks to merge folders, say yes. Nothing gets replaced. Open the zip first and drag what's inside, not the zip's folder." },
+      { title: "Put the zip's contents in your pack folder.", text: "On Windows, drag them into the folder with Launch.bat in it (LANCER.bat in older packs). If it asks to merge folders, say yes. Nothing gets replaced. Open the zip first and drag what's inside, not the zip's folder." + MAC_STEP },
       { title: "Launch the game and press Y on the main menu.", text: "The first submarine is now the Lancia Marica, in silver by default." }
     ],
     limits: [
@@ -307,10 +320,11 @@ window.SD_MODS = [
       sha256: "786b5a5d8f654f1e5ece55d41204794c5292cfa23faa3b0fde894137b1ffbbdb"
     },
     faq: [
+      MAC_FAQ,
       { q: "Do other players see the car?", a: "Only players who have the mod see it. The game sends just the name of each sub's model and every player loads it from his own files. The car lives in two unused test models, so a player without the mod who picks the Garfish is still a normal Garfish on your screen. They see your sub as the game's plain grey training submarine. Not tested in a real match yet." },
       { q: "Can I use it with the 60 FPS and free camera mods?", a: "Yes. Those mods use the exefs folder, this one uses romfs, so they sit side by side and you can install them in any order." },
-      { q: "Got Azahar installed instead of the portable pack?", a: "Copy the zip's emulator/user/load folder into Azahar's data folder, so you end up with load/mods/00040000000D7E00/romfs in there. On Windows that's %APPDATA%\\Azahar. On a Mac it's ~/Library/Application Support/Azahar." },
-      { q: "I installed version 1.1.0, what do I do?", a: "Delete emulator/user/load/mods/00040000000D7E00/romfs/models/n2ply_s001.bcmdl and n2ply_s001_prow.bcmdl, then drag the new zip in. 1.1.0 had put the car in the Garfish's own files, 1.2.0 does not." },
+      { q: "Got Azahar installed instead of the portable pack?", a: "Copy the zip's emulator/user/load folder into Azahar's data folder, so you end up with load/mods/00040000000D7E00/romfs in there. On Windows that's %APPDATA%\\Azahar. On a Mac it's ~/Library/Application Support/Azahar." + MAC_DATA },
+      { q: "I installed version 1.1.0, what do I do?", a: "Delete emulator/user/load/mods/00040000000D7E00/romfs/models/n2ply_s001.bcmdl and n2ply_s001_prow.bcmdl, then install the new zip. 1.1.0 had put the car in the Garfish's own files, 1.2.0 does not." },
       { q: "Does it work with the HD textures pack?", a: "Yes. The zip adds one 1024x512 texture to the same load/textures folder and a pack.json with the same options, nothing of the HD pack is replaced. Without custom textures turned on in Azahar you get the 256x128 version stored in the game file." },
       { q: "Which game version do I need?", a: "The 5.5.0 update, same as in the pack. The files are copies of that version's files, so another version or region may not match." },
       { q: "How do I change the car's colour?", a: "The car comes in silver and the Pattern tab of the submarine menu is where colours are picked, but I have not checked how every pattern and colour looks on the car yet. Tell me if something looks wrong." },
@@ -331,7 +345,7 @@ window.SD_MODS = [
     crewSays: "Same picture, just less fuzz. The radar finally has edges.",
     steps: [
       { title: "Close Azahar.", text: "The textures load when the game boots, so the emulator has to be closed first." },
-      { title: "Drag the zip's contents into your pack folder.", text: "That's the folder with LANCER.bat or LANCER.command in it. If it asks to merge folders, say yes. Nothing gets replaced. Open the zip first and drag what's inside, not the zip's folder." },
+      { title: "Put the zip's contents in your pack folder.", text: "On Windows, drag them into the folder with Launch.bat in it (LANCER.bat in older packs). If it asks to merge folders, say yes. Nothing gets replaced. Open the zip first and drag what's inside, not the zip's folder." + MAC_STEP },
       { title: "Turn on custom textures.", text: "In Azahar go to Emulation, Configure, Graphics, Utility and tick \"Use custom textures\". Tick \"Preload custom textures\" too, so nothing pops in late. Azahar ships with both off, so the pack does nothing until you do this." },
       { title: "Launch the game like always.", text: "Set the internal resolution to 3x or 4x (Graphics) to see the difference. At 1x there is not much to see." }
     ],
@@ -357,6 +371,7 @@ window.SD_MODS = [
       sha256: "7da236c999b870b5a4bb428118246de5ad15d77851abed105bffcdc7b51211a3"
     },
     faq: [
+      MAC_FAQ,
       { q: "I see no difference", a: "Check that \"Use custom textures\" is ticked in Azahar (Graphics, Utility), then restart the game. Also raise the internal resolution to 3x or 4x: at 1x the screen is too small to show it." },
       { q: "Which game version do I need?", a: "The 5.5.0 update, same as in the pack. The files are named after Azahar's hash of each original texture, so another version or region may not match." },
       { q: "How do I turn it off?", a: "Untick \"Use custom textures\" in Azahar, or delete emulator/user/load/textures/00040000000D7E00." }
@@ -367,9 +382,9 @@ window.SD_MODS = [
 /* Emulator packs on the Emulator page. file = path in the repo (or a full URL, e.g. a GitHub Release asset). */
 window.SD_PACKS = [
   { id: "windows", name: "Windows", file: "https://github.com/dizcat-O/Steel-Diver-Sub-Wars-Emulator-Mod-Manager-Website/releases/download/packs-v1/SteelDiverPC_Pack_Release.rar", name_file: "SteelDiverPC_Pack_Release.rar", size: "273 MB",
-    note: "Portable Azahar, ready to go. Extract it anywhere (it is a .rar, use 7-Zip or WinRAR), then run LANCER.bat." },
+    note: "Portable Azahar, ready to go. Extract it anywhere (it is a .rar, use 7-Zip or WinRAR), then run Launch.bat." },
   { id: "macos", name: "macOS", file: "https://github.com/dizcat-O/Steel-Diver-Sub-Wars-Emulator-Mod-Manager-Website/releases/download/packs-v1/SteelDiver_Pack_Mac.zip", name_file: "SteelDiver_Pack_Mac.zip", size: "393 MB",
-    note: "Unzip it, then run LANCER.command.\nCan't launch the .command? Do this:\n1. Open Terminal.\n2. Type chmod +x and a space.\n3. Drag the .command file into the Terminal window.\n4. Press Enter." },
+    note: "Unzip it, then run Launch.command.\nCan't launch the .command? Do this:\n1. Open Terminal.\n2. Type chmod +x and a space.\n3. Drag the .command file into the Terminal window.\n4. Press Enter." },
   { id: "android", name: "Android", file: "https://github.com/dizcat-O/Steel-Diver-Sub-Wars-Emulator-Mod-Manager-Website/releases/download/packs-v1/SteelDiver_Pack_Android.zip", name_file: "SteelDiver_Pack_Android.zip", size: "446 MB",
     note: "Azahar APK plus the data folder. Install the APK, then pick the folder in the app. Not tested on a phone yet." }
 ];
