@@ -19,31 +19,31 @@ window.SD_MODS = [
   {
     id: "dlcfix",
     badge: "New",
-    version: "1.0.0",
-    date: "2026-12-07",
+    version: "1.0.1",
+    date: "2026-12-21",
     cover: "assets/img/art/cover-dlcfix.webp",
     cover600: "assets/img/art/cover-dlcfix-600.webp",
     crew: "crew-23",
     medal: "none",
     title: "DLC submarine fix",
-    tagline: "Your DLC subs stop crashing at launch.",
-    summary: "With 14 of the 15 DLC submarines (Giant Z-Class, Type XXI, Victor III and the others) the game crashes the moment a mission or a match starts. The DLC in the packs was put together with its contents in alphabetical order (0, 1, 10, 11 ... 2, 20) instead of number order, so the game asks for your submarine's bow and gets another file. This fix puts the DLC's index back in order. It replaces one 7 KB file: no game code, model or texture changes, and your save is not touched.",
+    tagline: "Fixes the pack’s DLC submarine model lookup.",
+    summary: "An index error in the pack’s European DLC points 14 of its 15 submarines to the wrong model files. A mission or match can crash while loading one of those submarines, including when another player picks it. The patch corrects the index so Azahar loads the right models.",
     crewSays: "It was never the propellers. Somebody filed number 2 after number 19.",
     steps: [
-      { title: "Close Azahar.", text: "The emulator has to be closed while the file is replaced." },
-      { title: "Put the zip's contents in your pack folder.", text: "On Windows, drag them into the folder with Launch.bat in it (LANCER.bat in older packs). If it asks to merge folders and replace a file, say yes. Open the zip first and drag what's inside, not the zip's folder. On a Mac or Android, don't drag folders in: replace just the one file, see the questions below." },
-      { title: "Launch the game like always.", text: "Pick a DLC submarine and start a mission." }
+      { title: "Close Azahar and extract the ZIP.", text: "Keep the extracted files together." },
+      { title: "Run the installer on Windows.", text: "Open INSTALL_DLC_FIX.bat and paste the path to the folder containing Launch.bat. The installer checks the DLC index and backs it up before replacing it. For macOS, Android or standalone Azahar, follow the manual steps below." },
+      { title: "Restart the game.", text: "Start from the title screen. Try a solo mission with a DLC submarine or replay the match that crashed." }
     ],
     limits: [
-      "Only for a DLC that crashes. If you installed your own DLC and its submarines work, don't install this: it would break them.",
+      "For the European DLC bundled with the affected Azahar packs. The installer accepts the original index from those packs.",
       "Launched in solo mission 1 with six DLC submarines: Giant Z-Class, Blue-Marine, Soryu, Type XXI, Nautilus and S-Class. The other nine point at the right file according to an automatic check, but were not launched.",
       "Not tested in a multiplayer match, on a real Mac or on Android.",
       "Don't resume a savestate made around the crash. Start from the title screen.",
-      "The zip contains the DLC's index file (title metadata, 7 KB), fixed and original. No models, textures or sounds. You need your own copy of the game."
+      "The ZIP contains the corrected DLC index, a Windows installer and instructions in English and French."
     ],
     checks: [
       { key: "Emulator", value: "Azahar 2127.0.1", state: "ok" },
-      { key: "DLC", value: "The DLC from the Windows, Mac and Android packs on this site", state: "required" },
+      { key: "DLC", value: "The affected European DLC from these packs", state: "required" },
       { key: "Windows", value: "Windows", state: "ok" },
       { key: "macOS", value: "Not run on a real Mac", state: "no-test" },
       { key: "Android", value: "Not run on a phone", state: "no-test" },
@@ -51,18 +51,16 @@ window.SD_MODS = [
       { key: "Online", value: "Not tested in a real match", state: "no-test" }
     ],
     files: {
-      file: "downloads/SteelDiver_DLC_Fix_A_GLISSER.zip",
-      name: "SteelDiver_DLC_Fix_A_GLISSER.zip",
-      bytes: 10922,
-      sha256: "585ba30e3c991a3c0da8eab1dc3d26b49e7b2610c898ea09ac21924c693467e3"
+      file: "downloads/SteelDiver_DLC_Fix_1.0.1.zip",
+      name: "SteelDiver_DLC_Fix_1.0.1.zip",
+      bytes: 8176,
+      sha256: "18b01d1b44123cc6bce3af93880ac5257429580c11ad575fa39956c8158914c2"
     },
     faq: [
-      { q: "How do I know this is my problem?", a: "The game crashes just as a mission or match starts when you use a DLC submarine, while the Type VII U-boat and the normal submarines work." },
-      { q: "On a Mac", a: "Don't drag the emulator folder onto your pack: Finder's Replace would wipe your folder. Open your pack's emulator/user/sdmc/Nintendo 3DS folder, go down through the two folders of zeros to title/0004008c/000d7e00/content, and replace only 00000000.tmd with the one from the zip." },
-      { q: "On Android", a: "In the data folder you picked in the Azahar app, open sdmc/Nintendo 3DS, go down through the two folders of zeros to title/0004008c/000d7e00/content, and replace 00000000.tmd with the one from the zip. Not tested on a phone." },
-      { q: "Got Azahar installed instead of the portable pack?", a: "Only if your DLC is the one from these packs. Back up your own 00000000.tmd first, then replace it in %APPDATA%\\Azahar\\sdmc\\Nintendo 3DS (two folders of zeros) title\\0004008c\\000d7e00\\content. On a Mac the data folder is ~/Library/Application Support/Azahar." },
+      { q: "How do I know this is my problem?", a: "A mission or match crashes while loading a DLC submarine, even if another player selected it. The Type VII U-boat was the one DLC submarine whose index was already correct." },
+      { q: "Manual install on macOS, Android or standalone Azahar", a: "Close Azahar. Open its data folder and navigate to sdmc/Nintendo 3DS, the two folders named with 32 zeroes, then title/0004008c/000d7e00/content. Use the SHA-256 in the README to verify that 00000000.tmd is the affected index. Back it up, then copy only payload/00000000.tmd from the ZIP into content. Copy the file by itself in Finder." },
       { q: "Does it work with the other mods?", a: "Yes. It shares no file with them, so install them in any order." },
-      { q: "How do I turn it off?", a: "Close Azahar and copy tools/dlcfix/original/00000000.tmd from your pack folder back over emulator/user/sdmc/Nintendo 3DS/(zeros)/(zeros)/title/0004008c/000d7e00/content/00000000.tmd. The crash comes back with it." }
+      { q: "How do I undo the patch?", a: "Close Azahar and restore your original index over the patched file. On Windows, the installer saves it under tools/dlcfix/original/00000000.tmd in your pack folder." }
     ]
   },
   {
