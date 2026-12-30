@@ -58,7 +58,7 @@ a { color: var(--brass-400); }
 
 /* sea background (mods, emulator, mod pages) */
 .sea { position: fixed; inset: 0; z-index: -1; overflow: hidden; background: var(--abyss-950); visibility: hidden; }
-body[data-view="mods"] .sea, body[data-view="mod"] .sea, body[data-view="emulator"] .sea { visibility: visible; }
+body[data-view="mods"] .sea, body[data-view="mod"] .sea, body[data-view="emulator"] .sea, body[data-view="lobby"] .sea { visibility: visible; }
 .sea__img { position: absolute; inset: -4%; background: url("../img/art/sea-mods.webp") center / cover no-repeat; filter: brightness(0.62) saturate(1.2); }
 body[data-view="mod"] .sea__img { filter: brightness(0.34) saturate(1.1) blur(3px); }
 body[data-view="emulator"] .sea__img { background-image: url("../img/art/sea-emu.webp"); }
@@ -148,6 +148,34 @@ body[data-view="emulator"] .sea__img { background-image: url("../img/art/sea-emu
 .pack .btn { width: 100%; align-self: end; }
 .btn[aria-disabled="true"] { opacity: 0.6; cursor: not-allowed; pointer-events: none; }
 
+/* lobby */
+.rooms { list-style: none; margin: 2rem 0 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 19rem), 1fr)); gap: 1.6rem; }
+.rooms--stale { filter: saturate(0.45); }
+.rooms__empty { margin: 0; font-size: 1.1rem; }
+.room { padding: 1.4rem 1.5rem 1.6rem; display: grid; gap: 0.9rem; align-content: start; }
+.room__head { display: flex; align-items: center; justify-content: space-between; gap: 1rem; }
+.room h3 { font-size: 1.8rem; text-transform: uppercase; }
+.room__state { font: 700 0.9rem/1 var(--font-display); letter-spacing: 0.06em; text-transform: uppercase; padding: 0.25rem 0.55rem; border: 1.5px solid currentColor; border-radius: 3px; }
+.room__state--open { color: var(--sonar-400); }
+.room__state--closed { color: var(--brass-400); }
+.room__kind { margin: -0.4rem 0 0; color: var(--text-dim); }
+.room__note { margin: 0; font-weight: 600; color: var(--text-dim); }
+.room__join { display: flex; flex-wrap: wrap; align-items: center; gap: 0.4rem 0.8rem; }
+.room__count { margin: 0; font: 700 3.4rem/1 var(--font-display); }
+.room__count small { font-size: 1.2rem; letter-spacing: 0.04em; text-transform: uppercase; color: var(--text-dim); }
+.slots { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; gap: 0.45rem; }
+.slots li { width: 1.15rem; height: 1.15rem; border-radius: 50%; border: 2px solid oklch(0.55 0.03 130); background: oklch(0.14 0.02 150); }
+.slots li.on { border-color: oklch(0.45 0.1 145); background: var(--sonar-400); }
+.room__names { list-style: none; margin: 0; padding: 0.8rem 0 0; display: flex; flex-wrap: wrap; gap: 0.4rem; border-top: 2px solid oklch(0.12 0.02 150); }
+.room__names li { padding: 0.15rem 0.55rem; font-weight: 700; color: var(--ink); background: var(--paper); border-radius: 4px; overflow-wrap: anywhere; }
+.room__names li.room__rest { font-weight: 400; color: var(--text-dim); background: none; }
+.crewbox { margin-top: 2.5rem; max-width: 52rem; }
+.crew { list-style: none; margin: 1rem 0 0; padding: 0; display: grid; gap: 0.5rem; }
+.crew li { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 0.3rem 1rem; padding: 0.75rem 1rem; background: oklch(0.2 0.02 150 / 0.88); border: 2px solid oklch(0.12 0.02 150); border-radius: 8px; }
+.crew__name { font-weight: 700; overflow-wrap: anywhere; }
+.crew__where { color: var(--text-dim); }
+.crew__in .crew__where { color: var(--sonar-400); }
+
 /* one mod */
 .back { display: inline-block; margin-bottom: 1rem; font: 700 1.2rem/1 var(--font-display); letter-spacing: 0.06em; text-transform: uppercase; }
 .mod__head { display: flex; flex-wrap: wrap; align-items: end; justify-content: space-between; gap: 0.8rem 1.5rem; }
@@ -226,4 +254,6 @@ body[data-view="emulator"] .sea__img { background-image: url("../img/art/sea-emu
   .btn { white-space: normal; }
 }
 @media (max-width: 400px) { .brand__name { font-size: 1.05rem; } }
+/* narrow phones: the submarine wraps under the cat, so pages start below it */
+@media (max-width: 460px) { .page { padding-top: 13rem; } }
 @media (prefers-reduced-motion: reduce) { * { transition-duration: 0.01ms !important; } }

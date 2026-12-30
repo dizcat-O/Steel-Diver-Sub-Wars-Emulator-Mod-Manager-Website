@@ -33,6 +33,7 @@
       <div class="sub__links">
         <a href="#/mods" data-nav="mods">Mods</a>
         <a href="#/emulator" data-nav="emulator">Emulator</a>
+        <a href="#/lobby" data-nav="lobby">Lobby</a>
       </div>
     </nav>
   </header>
@@ -75,6 +76,34 @@
       </div>
     </section>
 
+    <!-- LOBBY -->
+    <section class="view page" id="view-lobby" aria-labelledby="lobby-h" hidden>
+      <div class="wrap">
+        <h2 id="lobby-h" class="h2" tabindex="-1">Lobby</h2>
+        <p class="lead" id="lobby-status" role="status">Pinging the sonar...</p>
+        <ul class="rooms" id="rooms"></ul>
+        <p class="rooms__empty" id="rooms-empty" hidden>Nobody's out there. Open a room in game and someone may show up.</p>
+        <section class="crewbox" id="crew-box" aria-labelledby="crew-h" hidden>
+          <h3 id="crew-h" class="h3">Crew</h3>
+          <ul class="crew" id="crew"></ul>
+        </section>
+        <div class="drawers">
+          <details class="drawer">
+            <summary>How does Join work?</summary>
+            <p>Windows and Azahar only. Get the <a href="downloads/SteelDiver_JoinLobby_A_GLISSER.zip" download>join kit</a>, drag it into your pack folder and double click JOIN_INSTALL.bat once. Then press Join, say yes, and in game pick the same mode as the room. If it filled up or closed, you get a random match.</p>
+          </details>
+          <details class="drawer">
+            <summary>How do I show up with my name?</summary>
+            <p>Send Dizcat your friend code and the name you want. Only people who ask get named, everyone else is just a number. Want out? Say so and you're gone.</p>
+          </details>
+          <details class="drawer">
+            <summary>What gets counted?</summary>
+            <p>Players sitting in an online room on Pretendo, checked every few minutes. People in menus and friends only rooms aren't counted. Unofficial page, not run by Pretendo or Nintendo.</p>
+          </details>
+        </div>
+      </div>
+    </section>
+
     <!-- ONE MOD -->
     <section class="view page" id="view-mod" aria-live="polite" hidden>
       <div class="wrap" id="mod"></div>
@@ -96,6 +125,7 @@
   </noscript>
 
   <script src="data/mods.js"></script>
+  <script src="assets/js/lobby.js"></script>
   <script src="assets/js/app.js"></script>
 </body>
 </html>
