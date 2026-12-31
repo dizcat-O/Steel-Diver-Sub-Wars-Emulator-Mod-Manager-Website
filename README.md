@@ -12,14 +12,6 @@ Four views, one page:
 
 For the 3DS console version, see [Dizcat's Steel Diver Mod Manager](https://github.com/dizcat-O/Dizcat-s-Steel-Diver-Sub-Wars-Mod-Manager).
 
-## Lobby radio
-
-The Lobby view shows the open Steel Diver lobbies on Pretendo. `.github/workflows/lobby.yml`
-runs `tools/lobby/list_lobbies.py` about every 5 minutes (GitHub often runs it later) and
-force-pushes `lobby.json` to the `status` branch, which the page reads. It needs the
-`SDSW_ACCOUNT` repository secret. To stop it, disable the workflow or delete the secret.
-Unofficial client: not run by Pretendo or Nintendo.
-
 ## Preview it
 
 ```

@@ -9,7 +9,7 @@
     silver: "Silver medal: tested on one setup",
     gold: "Gold medal: tested on Windows, Mac, both renderers and online"
   };
-  var TITLES = { home: "Dizcat's SDSW PC Mods", mods: "Mods | Dizcat's SDSW PC Mods", emulator: "Emulator | Dizcat's SDSW PC Mods", lobby: "Lobby | Dizcat's SDSW PC Mods" };
+  var TITLES = { home: "Dizcat's SDSW PC Mods", mods: "Mods | Dizcat's SDSW PC Mods", emulator: "Emulator | Dizcat's SDSW PC Mods" };
 
   function el(tag, cls, text) {
     var n = document.createElement(tag);
@@ -201,14 +201,13 @@
   }
 
   /* ---------- routing ---------- */
-  var views = { home: $("#view-home"), mods: $("#view-mods"), emulator: $("#view-emulator"), lobby: $("#view-lobby"), mod: $("#view-mod") };
+  var views = { home: $("#view-home"), mods: $("#view-mods"), emulator: $("#view-emulator"), mod: $("#view-mod") };
 
   function route() {
     var h = location.hash, m = /^#\/mod\/([\w-]+)/.exec(h), name = "home", found = null;
     if (m && (found = mod(m[1]))) name = "mod";
     else if (/^#\/mods/.test(h)) name = "mods";
     else if (/^#\/emulator/.test(h)) name = "emulator";
-    else if (/^#\/lobby/.test(h)) name = "lobby";
 
     Object.keys(views).forEach(function (k) { views[k].hidden = k !== name; });
     document.body.setAttribute("data-view", name);
@@ -221,10 +220,7 @@
     if (name === "mod") { renderMod(found); document.title = found.title + " | Dizcat's SDSW PC Mods"; focusEl = $("#mod-h"); }
     else if (name === "mods") { document.title = TITLES.mods; focusEl = $("#mods-h"); }
     else if (name === "emulator") { document.title = TITLES.emulator; focusEl = $("#emu-h"); }
-    else if (name === "lobby") { document.title = TITLES.lobby; focusEl = $("#lobby-h"); }
     else { document.title = TITLES.home; focusEl = $("#h1"); }
-
-    if (window.SD_LOBBY) window.SD_LOBBY[name === "lobby" ? "start" : "stop"]();
 
     window.scrollTo(0, 0);
     if (focusEl) focusEl.focus({ preventScroll: true });
